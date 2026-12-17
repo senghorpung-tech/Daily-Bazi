@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0e14">
+    <meta name="background-color" content="#0b0e14">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BaZi Fortune">
+    <meta name="application-name" content="BaZi Fortune">
+    <title>BaZi Daily Fortune • ជោគជតាប៉ាជឺ v3.0</title>
+    <!-- Inline SVG App Icon (Obsidian & Warm Gold Yin-Yang Compass) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230b0e14'/%3E%3Crect x='10' y='10' width='172' height='172' rx='32' fill='none' stroke='%23e5b95c' stroke-width='4' stroke-opacity='0.75'/%3E%3Ccircle cx='96' cy='96' r='58' fill='none' stroke='%23e5b95c' stroke-width='3' stroke-dasharray='8 6'/%3E%3Ccircle cx='96' cy='96' r='44' fill='%23121721' stroke='%23e5b95c' stroke-width='3.5'/%3E%3Cpath d='M96 52a44 44 0 0 1 0 88a22 22 0 0 1 0-44a22 22 0 0 0 0-44z' fill='%23e5b95c'/%3E%3Ccircle cx='96' cy='74' r='6.5' fill='%230b0e14'/%3E%3Ccircle cx='96' cy='118' r='6.5' fill='%23e5b95c'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230b0e14'/%3E%3Crect x='10' y='10' width='172' height='172' rx='32' fill='none' stroke='%23e5b95c' stroke-width='4' stroke-opacity='0.75'/%3E%3Ccircle cx='96' cy='96' r='58' fill='none' stroke='%23e5b95c' stroke-width='3' stroke-dasharray='8 6'/%3E%3Ccircle cx='96' cy='96' r='44' fill='%23121721' stroke='%23e5b95c' stroke-width='3.5'/%3E%3Cpath d='M96 52a44 44 0 0 1 0 88a22 22 0 0 1 0-44a22 22 0 0 0 0-44z' fill='%23e5b95c'/%3E%3Ccircle cx='96' cy='74' r='6.5' fill='%230b0e14'/%3E%3Ccircle cx='96' cy='118' r='6.5' fill='%23e5b95c'/%3E%3C/svg%3E">
+    <!-- Inline Data-URI PWA Manifest -->
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22BaZi%20Daily%20Fortune%22%2C%22short_name%22%3A%22BaZi%20Fortune%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22start_url%22%3A%22.%22%2C%22background_color%22%3A%22%230b0e14%22%2C%22theme_color%22%3A%22%230b0e14%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2740%27%2520fill%3D%27%25230b0e14%27%2F%253E%253Crect%2520x%3D%2710%27%2520y%3D%2710%27%2520width%3D%27172%27%2520height%3D%27172%27%2520rx%3D%2732%27%2520fill%3D%27none%27%2520stroke%3D%27%2523e5b95c%27%2520stroke-width%3D%274%27%2520stroke-opacity%3D%270.75%27%2F%253E%253Ccircle%2520cx%3D%2796%27%2520cy%3D%2796%27%2520r%3D%2758%27%2520fill%3D%27none%27%2520stroke%3D%27%2523e5b95c%27%2520stroke-width%3D%273%27%2520stroke-dasharray%3D%278%25206%27%2F%253E%253Ccircle%2520cx%3D%2796%27%2520cy%3D%2796%27%2520r%3D%2744%27%2520fill%3D%27%2523121721%27%2520stroke%3D%27%2523e5b95c%27%2520stroke-width%3D%273.5%27%2F%253E%253Cpath%2520d%3D%27M96%252052a44%252044%25200%25200%25201%25200%252088a22%252022%25200%25200%25201%25200-44a22%252022%25200%25200%25200%25200-44z%27%2520fill%3D%27%2523e5b95c%27%2F%253E%253Ccircle%2520cx%3D%2796%27%2520cy%3D%2774%27%2520r%3D%276.5%27%2520fill%3D%27%25230b0e14%27%2F%253E%253Ccircle%2520cx%3D%2796%27%2520cy%3D%27118%27%2520r%3D%276.5%27%2520fill%3D%27%2523e5b95c%27%2F%253E%253C%2Fsvg%3E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+    <!-- Optional Google Fonts with safe system fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-outer: #06080c;
+            --bg-obsidian: #0b0e14;
+            --bg-card: rgba(18, 23, 33, 0.86);
+            --bg-elevated: #171e2b;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-gold: rgba(229, 185, 92, 0.36);
+            --gold: #e5b95c;
+            --gold-bright: #f2cf7e;
+            --gold-soft: rgba(229, 185, 92, 0.14);
+            --jade: #34d399;
+            --jade-soft: rgba(52, 211, 153, 0.14);
+            --coral: #f87171;
+            --coral-soft: rgba(248, 113, 113, 0.14);
+            --cyan: #38bdf8;
+            --cyan-soft: rgba(56, 189, 248, 0.14);
+            --rose: #fb7185;
+            --teal: #2dd4bf;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-km: 'Kantumruy Pro', 'Inter', 'Khmer OS', system-ui, sans-serif;
+            --font-serif: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+            --r-xl: 22px;
+            --r-lg: 16px;
+            --r-md: 12px;
+            --r-pill: 999px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        html, body {
+            background: var(--bg-outer);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            line-height: 1.45;
+            overflow-x: hidden;
+        }
+
+        body.lang-km { font-family: var(--font-km); line-height: 1.62; }
+
+        .app-wrap { display: flex; justify-content: center; width: 100%; min-height: 100vh; }
+
+        .app-shell {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background: radial-gradient(circle at 18% 0%, rgba(229, 185, 92, 0.08), transparent 42%), var(--bg-obsidian);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
+        }
+
+        /* Header */
+        .app-header {
+            position: sticky; top: 0; z-index: 30;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 13px 16px;
+            background: rgba(11, 14, 20, 0.92);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-logo {
+            width: 38px; height: 38px; border-radius: 12px;
+            background: linear-gradient(135deg, rgba(229, 185, 92, 0.28), rgba(229, 185, 92, 0.06));
+            border: 1px solid var(--border-gold);
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--gold-bright);
+        }
+        .brand-title { font-size: 15px; font-weight: 700; color: #fff; }
+        .brand-sub { font-size: 11px; color: var(--text-secondary); }
+
+        .dm-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 12px; border-radius: var(--r-pill);
+            background: var(--bg-card); border: 1px solid var(--border-gold);
+            color: var(--gold-bright); font-size: 11px; font-weight: 600;
+            font-family: inherit; cursor: pointer;
+        }
+        .dm-chip:active { transform: scale(0.96); }
+        .dm-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+
+        /* Main */
+        .app-main { flex: 1; padding: 14px 16px 96px; overflow-y: auto; touch-action: pan-y; }
+        .tab-pane { display: none; animation: fadeIn 0.22s ease-out; }
+        .tab-pane.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        .stack-14 { display: flex; flex-direction: column; gap: 14px; }
+        .stack-10 { display: flex; flex-direction: column; gap: 10px; }
+        .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+        /* Copyright Banner */
+        .copyright-banner {
+            text-align: center; font-size: 9.5px; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-bright);
+            background: rgba(229, 185, 92, 0.08); border: 1px solid var(--border-gold);
+            border-radius: var(--r-md); padding: 7px 10px; line-height: 1.35;
+        }
+
+        /* 3-Profile Switcher (Me / Spouse / Child) */
+        .profile-switcher {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+            background: rgba(11, 14, 20, 0.72);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--r-pill);
+            padding: 4px;
+        }
+        .switch-pill {
+            display: flex; align-items: center; justify-content: center; gap: 5px;
+            padding: 8px 6px; border-radius: var(--r-pill);
+            border: 1px solid transparent; background: transparent;
+            color: var(--text-secondary); font-family: inherit;
+            font-size: 11.5px; font-weight: 600; cursor: pointer;
+            transition: all 0.2s ease; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .switch-pill.active {
+            background: linear-gradient(135deg, rgba(229, 185, 92, 0.24), rgba(229, 185, 92, 0.1));
+            border-color: var(--border-gold);
+            color: var(--gold-bright);
+        }
+        .switch-pill.is-spouse.active {
+            background: linear-gradient(135deg, rgba(251, 113, 133, 0.22), rgba(251, 113, 133, 0.08));
+            border-color: rgba(251, 113, 133, 0.45);
+            color: #fda4af;
+        }
+        .switch-pill.is-child.active {
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(52, 211, 153, 0.08));
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #6ee7b7;
+        }
+        .switch-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+        .date-kicker { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
+        .page-title { font-size: 19px; font-weight: 700; color: #fff; margin-top: 2px; }
+        .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); padding: 2px 2px 0; }
+
+        .pillar-badge-right {
+            text-align: right; background: var(--bg-card); border: 1px solid var(--border-gold);
+            border-radius: var(--r-md); padding: 6px 11px; backdrop-filter: blur(10px);
+        }
+        .pillar-cn-gold { font-family: var(--font-serif); font-size: 17px; font-weight: 700; color: var(--gold-bright); line-height: 1.15; }
+        .pillar-sub-text { font-size: 10px; color: var(--text-secondary); margin-top: 2px; }
+
+        /* Glassmorphic Cards */
+        .card {
+            background: var(--bg-card); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle); border-radius: var(--r-lg); padding: 14px;
+        }
+        .card-hero {
+            background: linear-gradient(145deg, rgba(26, 33, 47, 0.92), rgba(18, 23, 33, 0.88));
+            border: 1px solid var(--border-gold); border-radius: var(--r-xl); padding: 18px;
+            box-shadow: 0 12px 30px -14px rgba(229, 185, 92, 0.25);
+        }
+        .card-health {
+            background: linear-gradient(145deg, rgba(45, 212, 191, 0.08), var(--bg-card));
+            border: 1px solid rgba(45, 212, 191, 0.3); border-radius: var(--r-lg); padding: 14px;
+        }
+        .card-harmony {
+            background: linear-gradient(145deg, rgba(251, 113, 133, 0.09), var(--bg-card));
+            border: 1px solid rgba(251, 113, 133, 0.32); border-radius: var(--r-lg); padding: 14px;
+        }
+        .card-avoid {
+            background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.3);
+            border-radius: var(--r-lg); padding: 14px;
+        }
+        .card-checker {
+            background: linear-gradient(145deg, rgba(26, 33, 47, 0.92), var(--bg-card));
+            border: 1px solid var(--border-gold); border-radius: var(--r-lg); padding: 14px;
+        }
+
+        /* Lunar Bar */
+        .lunar-bar {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 10px 12px; border-radius: var(--r-md);
+            background: rgba(229, 185, 92, 0.08); border: 1px solid var(--border-gold); font-size: 11px;
+        }
+        .lunar-info { display: flex; flex-direction: column; gap: 2px; color: #e2e8f0; }
+        .lunar-be { color: var(--gold-bright); font-weight: 700; font-size: 11px; }
+
+        /* Badges */
+        .pill-badge {
+            display: inline-flex; align-items: center; padding: 3px 10px;
+            border-radius: var(--r-pill); font-size: 11px; font-weight: 600;
+            border: 1px solid transparent; white-space: nowrap;
+        }
+        .badge-lucky { background: var(--jade-soft); color: var(--jade); border-color: rgba(52, 211, 153, 0.35); }
+        .badge-balanced { background: var(--gold-soft); color: var(--gold-bright); border-color: var(--border-gold); }
+        .badge-avoid { background: var(--coral-soft); color: var(--coral); border-color: rgba(248, 113, 113, 0.35); }
+        .badge-neutral { background: rgba(148, 163, 184, 0.14); color: var(--text-secondary); border-color: rgba(148, 163, 184, 0.28); }
+        .badge-cyan { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(56, 189, 248, 0.35); }
+
+        /* Hero Luck Ring */
+        .hero-flex { display: flex; align-items: center; gap: 16px; }
+        .ring-wrap { position: relative; width: 106px; height: 106px; flex-shrink: 0; }
+        .ring-svg { width: 106px; height: 106px; transform: rotate(-90deg); }
+        .ring-progress { transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease; }
+        .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .ring-score { font-size: 30px; font-weight: 700; color: #fff; line-height: 1; }
+        .ring-caption { font-size: 10px; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 3px; }
+        .hero-info { flex: 1; min-width: 0; }
+        .hero-title { font-size: 14px; font-weight: 700; color: #fff; margin-top: 7px; }
+        .hero-desc { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+        /* 3 Meta Chips */
+        .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+        .meta-chip { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--r-md); padding: 10px 6px; text-align: center; }
+        .meta-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); display: block; }
+        .meta-val { font-size: 12px; font-weight: 600; color: #fff; margin-top: 4px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+        .color-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+        /* Copy Daily Summary Button */
+        .btn-copy-summary {
+            width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 11px 14px; border-radius: var(--r-md);
+            background: rgba(229, 185, 92, 0.12); border: 1px solid var(--border-gold);
+            color: var(--gold-bright); font-family: inherit; font-size: 12.5px; font-weight: 600;
+            cursor: pointer; transition: background 0.18s ease, transform 0.15s ease;
+        }
+        .btn-copy-summary:active { transform: scale(0.98); background: rgba(229, 185, 92, 0.22); }
+
+        /* 7-Day Forecast Strip */
+        .forecast-strip {
+            display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px;
+            scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        }
+        .forecast-strip::-webkit-scrollbar { display: none; }
+        .forecast-card {
+            flex: 0 0 74px; scroll-snap-align: start;
+            background: var(--bg-card); backdrop-filter: blur(10px);
+            border: 1px solid var(--border-subtle); border-radius: var(--r-md);
+            padding: 10px 6px; text-align: center;
+            display: flex; flex-direction: column; align-items: center; gap: 3px;
+        }
+        .forecast-card.is-today { border-color: var(--gold); background: linear-gradient(160deg, rgba(229, 185, 92, 0.16), var(--bg-card)); }
+        .fc-day { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #fff; white-space: nowrap; }
+        .forecast-card.is-today .fc-day { color: var(--gold-bright); }
+        .fc-date { font-size: 9px; color: var(--text-muted); white-space: nowrap; }
+        .fc-pillar { font-family: var(--font-serif); font-size: 15px; font-weight: 700; color: #fff; margin-top: 2px; line-height: 1.15; }
+        .fc-dot { width: 6px; height: 6px; border-radius: 50%; margin: 2px 0; }
+        .fc-score { font-size: 13px; font-weight: 700; }
+        .fc-high { color: var(--gold-bright); }
+        .fc-mid { color: var(--cyan); }
+        .fc-low { color: var(--coral); }
+
+        /* Breakdown Cards */
+        .breakdown-card { display: flex; align-items: flex-start; gap: 11px; }
+        .icon-box { width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .icon-gold { background: var(--gold-soft); color: var(--gold-bright); border: 1px solid var(--border-gold); }
+        .icon-jade { background: var(--jade-soft); color: var(--jade); border: 1px solid rgba(52, 211, 153, 0.3); }
+        .icon-cyan { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.3); }
+        .icon-teal { background: rgba(45, 212, 191, 0.14); color: var(--teal); border: 1px solid rgba(45, 212, 191, 0.3); }
+        .bd-body { flex: 1; min-width: 0; }
+        .bd-title { font-size: 13px; font-weight: 600; color: #fff; }
+        .bd-score { font-size: 12px; font-weight: 700; }
+        .bd-text { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+
+        /* Health & Workouts */
+        .tailor-pill {
+            display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 3px 9px;
+            border-radius: var(--r-pill); background: rgba(45, 212, 191, 0.12);
+            border: 1px solid rgba(45, 212, 191, 0.3); color: var(--teal); font-size: 10px; font-weight: 600;
+        }
+        .health-focus-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            margin-top: 10px; padding: 8px 10px; border-radius: var(--r-md);
+            background: rgba(11, 14, 20, 0.6); border: 1px solid var(--border-subtle); font-size: 11.5px;
+        }
+        .health-tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .health-tip-item { background: rgba(11, 14, 20, 0.52); border: 1px solid var(--border-subtle); border-radius: var(--r-md); padding: 9px 10px; font-size: 11px; color: #e2e8f0; }
+        .health-tip-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--teal); margin-bottom: 3px; display: block; }
+
+        .workout-section { margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(45, 212, 191, 0.22); }
+        .workout-section-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gold-bright); margin-bottom: 8px; }
+        .workout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .workout-mini { background: rgba(11, 14, 20, 0.58); border: 1px solid var(--border-subtle); border-radius: var(--r-md); padding: 10px; display: flex; flex-direction: column; gap: 3px; }
+        .workout-mini.is-w { border-color: rgba(52, 211, 153, 0.3); }
+        .workout-mini.is-r { border-color: rgba(56, 189, 248, 0.3); }
+        .workout-head { display: flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; }
+        .workout-mini.is-w .workout-head { color: var(--jade); }
+        .workout-mini.is-r .workout-head { color: var(--cyan); }
+        .workout-time { font-size: 11.5px; font-weight: 700; color: #fff; }
+        .workout-branch { font-size: 10px; color: var(--gold-bright); font-weight: 600; }
+        .workout-desc { font-size: 10.5px; color: var(--text-secondary); line-height: 1.4; }
+
+        /* Outfit Guide */
+        .swatch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+        .swatch-card { background: rgba(11, 14, 20, 0.58); border: 1px solid var(--border-subtle); border-radius: var(--r-md); padding: 10px 6px; text-align: center; }
+        .swatch-circle { width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 6px; border: 2px solid rgba(255, 255, 255, 0.2); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); }
+        .swatch-role { font-size: 9px; text-transform: uppercase; color: var(--text-secondary); display: block; }
+        .swatch-name { font-size: 11px; font-weight: 700; color: #fff; margin-top: 2px; display: block; }
+        .swatch-item { font-size: 9px; color: var(--text-muted); margin-top: 2px; display: block; }
+
+        /* Couple Harmony */
+        .harmony-track { width: 100%; height: 9px; border-radius: var(--r-pill); background: var(--bg-obsidian); border: 1px solid var(--border-subtle); overflow: hidden; margin: 10px 0 8px; }
+        .harmony-fill { height: 100%; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--rose), var(--gold)); transition: width 0.6s ease; }
+
+        /* Avoid */
+        .avoid-header { display: flex; align-items: center; gap: 7px; color: var(--coral); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 9px; }
+        .avoid-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+        .avoid-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #e2e8f0; }
+        .avoid-bullet { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); margin-top: 6px; flex-shrink: 0; }
+
+        /* Checker & Lucky Hours */
+        .checker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .checker-result { margin-top: 12px; padding: 11px; border-radius: var(--r-md); background: rgba(11, 14, 20, 0.68); border: 1px solid var(--border-subtle); }
+        .legend-row { display: flex; align-items: center; gap: 10px; font-size: 11px; flex-wrap: wrap; }
+        .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+        .legend-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+        .hour-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--r-md); padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .hour-card.is-lucky { border-color: rgba(52, 211, 153, 0.32); }
+        .hour-card.is-avoid { border-color: rgba(248, 113, 113, 0.32); }
+        .hour-card.is-now { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(229, 185, 92, 0.36); }
+        .hour-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .hour-stem-box { width: 50px; height: 50px; border-radius: 12px; background: var(--bg-obsidian); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+        .hour-cn { font-family: var(--font-serif); font-size: 15px; font-weight: 700; color: var(--gold-bright); line-height: 1.1; }
+        .hour-animal { font-size: 9px; color: var(--text-secondary); margin-top: 2px; max-width: 46px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .hour-time-row { display: flex; align-items: center; gap: 6px; }
+        .hour-time { font-size: 13px; font-weight: 600; color: #fff; }
+        .now-tag { font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--gold); color: #0b0e14; text-transform: uppercase; }
+        .hour-desc { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+        /* Monthly Best Day Calendar */
+        .cal-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .cal-nav-btn {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: var(--bg-obsidian); border: 1px solid var(--border-subtle);
+            color: var(--gold-bright); font-size: 16px; font-weight: 700;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+        }
+        .cal-nav-btn:active { transform: scale(0.95); }
+        .cal-month-title { font-size: 14px; font-weight: 700; color: #fff; text-align: center; }
+        .cal-goal-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+        .cal-goal-pill {
+            padding: 6px 4px; border-radius: var(--r-pill); font-family: inherit;
+            font-size: 10.5px; font-weight: 600; text-align: center;
+            background: var(--bg-obsidian); border: 1px solid var(--border-subtle);
+            color: var(--text-secondary); cursor: pointer;
+        }
+        .cal-goal-pill.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-bright); }
+        .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 12px; text-align: center; font-size: 9.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 6px; }
+        .cal-cell {
+            aspect-ratio: 1 / 1.05; border-radius: 10px;
+            background: rgba(11, 14, 20, 0.55); border: 1px solid var(--border-subtle);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 1px; cursor: pointer; font-family: inherit; color: #fff; padding: 2px;
+            transition: transform 0.14s ease, border-color 0.14s ease;
+        }
+        .cal-cell:active { transform: scale(0.93); }
+        .cal-cell.is-empty { background: transparent; border-color: transparent; cursor: default; }
+        .cal-cell.is-gold { background: rgba(229, 185, 92, 0.15); border-color: rgba(229, 185, 92, 0.48); color: var(--gold-bright); }
+        .cal-cell.is-blue { background: rgba(56, 189, 248, 0.13); border-color: rgba(56, 189, 248, 0.36); color: var(--cyan); }
+        .cal-cell.is-red { background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.38); color: var(--coral); }
+        .cal-cell.is-today { box-shadow: 0 0 0 1.5px #fff inset; }
+        .cal-cell.is-selected { box-shadow: 0 0 0 2px var(--gold-bright); transform: scale(1.04); }
+        .cal-day-num { font-size: 12px; font-weight: 700; line-height: 1; }
+        .cal-day-sc { font-size: 9px; opacity: 0.9; font-weight: 600; }
+        .cal-detail-box {
+            margin-top: 12px; padding: 11px; border-radius: var(--r-md);
+            background: rgba(11, 14, 20, 0.72); border: 1px solid var(--border-subtle);
+        }
+
+        /* Pillars */
+        .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .pillar-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--r-md); padding: 10px 5px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; min-height: 146px; }
+        .pillar-box.is-day { border-color: var(--gold); background: linear-gradient(180deg, rgba(229, 185, 92, 0.16), var(--bg-card)); }
+        .pillar-label { font-size: 9.5px; font-weight: 600; text-transform: uppercase; color: var(--text-secondary); }
+        .pillar-box.is-day .pillar-label { color: var(--gold-bright); }
+        .pillar-glyph { font-family: var(--font-serif); font-size: 26px; font-weight: 700; line-height: 1.1; }
+        .pillar-meta { font-size: 9px; color: var(--text-secondary); margin-top: 2px; }
+        .pillar-divider { border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 6px; margin-top: 6px; }
+
+        .el-row { margin-top: 10px; }
+        .el-label-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+        .el-track { width: 100%; height: 8px; border-radius: var(--r-pill); background: var(--bg-obsidian); border: 1px solid var(--border-subtle); overflow: hidden; }
+        .el-fill { height: 100%; border-radius: var(--r-pill); transition: width 0.6s ease; }
+
+        .c-Wood { color: #34d399; }
+        .c-Fire { color: #fb7185; }
+        .c-Earth { color: #f2cf7e; }
+        .c-Metal { color: #e2e8f0; }
+        .c-Water { color: #38bdf8; }
+
+        /* Life Insights */
+        .insight-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+        .insight-card.is-self { border-color: rgba(229, 185, 92, 0.36); background: linear-gradient(145deg, rgba(229, 185, 92, 0.07), var(--bg-card)); }
+        .insight-card.is-family { border-color: rgba(251, 113, 133, 0.32); background: linear-gradient(145deg, rgba(251, 113, 133, 0.07), var(--bg-card)); }
+        .insight-card.is-children { border-color: rgba(52, 211, 153, 0.32); background: linear-gradient(145deg, rgba(52, 211, 153, 0.07), var(--bg-card)); }
+        .insight-card.is-work { border-color: rgba(56, 189, 248, 0.32); background: linear-gradient(145deg, rgba(56, 189, 248, 0.07), var(--bg-card)); }
+        .insight-body { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+        .insight-tip { font-size: 11.5px; color: var(--text-secondary); background: rgba(11, 14, 20, 0.55); border: 1px solid var(--border-subtle); border-radius: var(--r-md); padding: 8px 10px; }
+        .insight-tip strong { color: var(--gold-bright); font-weight: 600; }
+
+        /* Forms & Buttons */
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-label { font-size: 12px; font-weight: 600; color: #cbd5e1; }
+        .form-control { width: 100%; background: var(--bg-obsidian); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--r-md); padding: 10px 12px; color: #fff; font-family: inherit; font-size: 14px; outline: none; }
+        .form-control:focus { border-color: var(--gold); }
+
+        .lang-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .lang-btn { padding: 10px; border-radius: var(--r-md); background: var(--bg-obsidian); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .lang-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-bright); }
+
+        .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .switch-input { width: 18px; height: 18px; accent-color: var(--gold); cursor: pointer; }
+
+        .btn-primary { width: 100%; padding: 12px; border: none; border-radius: var(--r-md); background: linear-gradient(135deg, var(--gold-bright), #c99d3b); color: #0b0e14; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .btn-primary:active { transform: scale(0.98); }
+        .btn-secondary { width: 100%; padding: 11px; border-radius: var(--r-md); background: transparent; border: 1px solid rgba(255, 255, 255, 0.16); color: var(--text-secondary); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .btn-danger { width: 100%; padding: 11px; border-radius: var(--r-md); background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.35); color: var(--coral); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .btn-danger:active { transform: scale(0.98); }
+
+        /* Dual Date Picker + Direct YYYY-MM-DD Type Input */
+        .dob-pair { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; align-items: center; }
+        .dob-text-input { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+        .dob-hint { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+
+        .tst-box {
+            background: rgba(11, 14, 20, 0.62); border: 1px solid var(--border-subtle);
+            border-radius: var(--r-md); padding: 10px 12px; font-size: 11.5px;
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        }
+
+        .install-steps { font-size: 12px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+        .note-box { display: flex; align-items: flex-start; gap: 10px; font-size: 11px; color: var(--text-secondary); }
+
+        .version-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 15px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); }
+        .dev-card { display: flex; flex-direction: column; gap: 10px; padding: 14px 15px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); }
+        .dev-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; }
+        .dev-label { color: var(--text-secondary); font-weight: 500; }
+        .dev-val { color: var(--text-primary); font-weight: 600; text-align: right; }
+        .dev-link { color: var(--gold-bright); font-weight: 600; text-decoration: none; word-break: break-all; }
+        .dev-link:hover, .dev-link:active { text-decoration: underline; }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(12px); z-index: 60;
+            background: var(--bg-elevated); border: 1px solid var(--border-gold); color: var(--gold-bright);
+            padding: 9px 18px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65); opacity: 0; pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease; white-space: nowrap;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* Overlays */
+        .overlay-screen {
+            position: fixed; inset: 0; z-index: 100; display: none;
+            justify-content: center; align-items: center; padding: 16px;
+            background: radial-gradient(circle at 20% 0%, rgba(229, 185, 92, 0.12), transparent 45%), var(--bg-outer);
+            overflow-y: auto;
+        }
+        .overlay-screen.active { display: flex; }
+        .overlay-card {
+            width: 100%; max-width: 400px;
+            background: linear-gradient(155deg, rgba(22, 28, 40, 0.96), rgba(11, 14, 20, 0.98));
+            border: 1px solid var(--border-gold); border-radius: var(--r-xl); padding: 20px 18px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+            display: flex; flex-direction: column; gap: 14px;
+        }
+        .overlay-lang-row { display: flex; justify-content: flex-end; gap: 6px; }
+        .mini-lang-btn { padding: 5px 11px; border-radius: var(--r-pill); background: var(--bg-obsidian); border: 1px solid var(--border-subtle); color: var(--text-secondary); font-family: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+        .mini-lang-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-bright); }
+        .overlay-icon {
+            width: 56px; height: 56px; margin: 0 auto; border-radius: 16px;
+            background: linear-gradient(135deg, rgba(229, 185, 92, 0.28), rgba(229, 185, 92, 0.06));
+            border: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-serif); font-size: 28px; font-weight: 700; color: var(--gold-bright);
+        }
+        .overlay-title { text-align: center; font-size: 19px; font-weight: 700; color: #fff; }
+        .overlay-sub { text-align: center; font-size: 12px; color: var(--text-secondary); margin-top: -6px; }
+        .auth-error { font-size: 11.5px; color: var(--coral); text-align: center; min-height: 16px; }
+        .overlay-contact { border-top: 1px solid var(--border-subtle); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; }
+        .overlay-contact-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); text-align: center; margin-bottom: 2px; }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 100%; max-width: 430px; background: rgba(11, 14, 20, 0.96);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid var(--border-subtle);
+            display: flex; align-items: center; justify-content: space-around; padding: 8px 6px 12px; z-index: 40;
+        }
+        .nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; background: transparent; border: none; cursor: pointer; font-family: inherit; }
+        .nav-pill { padding: 5px 16px; border-radius: var(--r-pill); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; transition: background 0.2s ease, color 0.2s ease; }
+        .nav-label { font-size: 10px; font-weight: 500; color: var(--text-secondary); }
+        .nav-btn.active .nav-pill { background: var(--gold-soft); color: var(--gold-bright); }
+        .nav-btn.active .nav-label { color: var(--gold-bright); font-weight: 700; }
+    </style>
+</head>
+<body>
+    <!-- 1. SUBSCRIPTION KEY LOCK SCREEN -->
+    <div id="lock-screen" class="overlay-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+        <div class="overlay-card">
+            <div class="overlay-lang-row">
+                <button type="button" id="lock-lang-en" class="mini-lang-btn active">EN</button>
+                <button type="button" id="lock-lang-km" class="mini-lang-btn">ខ្មែរ</button>
+            </div>
+            <div class="copyright-banner">FULLY RESERVED RIGHT BY MR. PUNG SENGHOR</div>
+            <div class="overlay-icon">命</div>
+            <h1 id="lock-title" class="overlay-title">Subscription Required</h1>
+            <p id="lock-sub" class="overlay-sub">Enter your authorized subscription key to unlock BaZi Daily Fortune.</p>
+            <div class="form-group">
+                <label for="input-sub-key" id="lock-key-lbl" class="form-label">Subscription Key</label>
+                <input type="text" id="input-sub-key" class="form-control" placeholder="e.g. BAZI-VIP-888" autocomplete="off" autocapitalize="characters">
+            </div>
+            <div id="lock-error" class="auth-error"></div>
+            <button type="button" id="btn-unlock" class="btn-primary">Unlock App</button>
+            <div class="overlay-contact">
+                <div id="lock-contact-title" class="overlay-contact-title">Request Access From Developer</div>
+                <div class="dev-row">
+                    <span id="lock-dev-name-lbl" class="dev-label">Developer</span>
+                    <span class="dev-val">Senghor Pung</span>
+                </div>
+                <div class="dev-row">
+                    <span id="lock-dev-tel-lbl" class="dev-label">Tel</span>
+                    <a href="tel:078700619" class="dev-link">078700619</a>
+                </div>
+                <div class="dev-row">
+                    <span id="lock-dev-email-lbl" class="dev-label">Email</span>
+                    <a href="mailto:Senghor.pung@gmail.com" class="dev-link">Senghor.pung@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. FIRST-TIME BIRTH PROFILE SETUP SCREEN -->
+    <div id="setup-screen" class="overlay-screen" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+        <div class="overlay-card">
+            <div class="overlay-lang-row">
+                <button type="button" id="setup-lang-en" class="mini-lang-btn active">EN</button>
+                <button type="button" id="setup-lang-km" class="mini-lang-btn">ខ្មែរ</button>
+            </div>
+            <div class="copyright-banner">FULLY RESERVED RIGHT BY MR. PUNG SENGHOR</div>
+            <div class="overlay-icon">八</div>
+            <h1 id="setup-title" class="overlay-title">Set Up Your Birth Profile</h1>
+            <p id="setup-sub" class="overlay-sub">Enter your own date and hour of birth for personalized daily luck, health, and avoid tips.</p>
+            <div class="form-group">
+                <label for="setup-dob" id="setup-dob-lbl" class="form-label">Date of Birth</label>
+                <div class="dob-pair">
+                    <input type="date" id="setup-dob" class="form-control" min="1900-01-01" max="2100-12-31">
+                    <input type="text" id="setup-dob-text" class="form-control dob-text-input" placeholder="YYYY-MM-DD" inputmode="numeric" maxlength="10" aria-label="Date of Birth YYYY-MM-DD">
+                </div>
+                <span id="setup-dob-hint" class="dob-hint">Pick a date or type YYYY-MM-DD (e.g. 1986-03-08)</span>
+            </div>
+            <div class="form-group">
+                <label for="setup-hour" id="setup-hour-lbl" class="form-label">Birth Hour (12 Double-Hours)</label>
+                <select id="setup-hour" class="form-control"></select>
+            </div>
+            <div class="form-group">
+                <label for="setup-gender" id="setup-gender-lbl" class="form-label">Gender</label>
+                <select id="setup-gender" class="form-control">
+                    <option value="male" id="setup-opt-male">Male</option>
+                    <option value="female" id="setup-opt-female">Female</option>
+                </select>
+            </div>
+            <div id="setup-error" class="auth-error"></div>
+            <button type="button" id="btn-setup-save" class="btn-primary">Save &amp; View My Daily BaZi</button>
+        </div>
+    </div>
+
+    <!-- 3. MAIN APP SHELL -->
+    <div class="app-wrap" id="app-wrap" style="display: none;">
+        <div class="app-shell">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="brand">
+                    <div class="brand-logo">命</div>
+                    <div>
+                        <div id="ui-app-title" class="brand-title">BaZi Destiny</div>
+                        <div id="ui-app-sub" class="brand-sub">Daily Four Pillars</div>
+                    </div>
+                </div>
+                <button type="button" id="btn-dm-chip" class="dm-chip">
+                    <span class="dm-dot"></span>
+                    <span id="ui-dm-badge">--</span>
+                </button>
+            </header>
+
+            <main id="app-main" class="app-main">
+                <!-- TAB 1: TODAY -->
+                <section id="tab-today" class="tab-pane active">
+                    <div class="stack-14">
+                        <div class="copyright-banner">FULLY RESERVED RIGHT BY MR. PUNG SENGHOR</div>
+
+                        <!-- 3-Profile Switcher (Me / Spouse / Child) -->
+                        <div class="profile-switcher" role="tablist" aria-label="Profile Switcher">
+                            <button type="button" class="switch-pill active" data-profile="primary">
+                                <span class="switch-dot"></span>
+                                <span class="lbl-switch-me">Me</span>
+                            </button>
+                            <button type="button" class="switch-pill is-spouse" data-profile="spouse">
+                                <span class="switch-dot"></span>
+                                <span class="lbl-switch-spouse">Spouse</span>
+                            </button>
+                            <button type="button" class="switch-pill is-child" data-profile="child">
+                                <span class="switch-dot"></span>
+                                <span class="lbl-switch-child">Child</span>
+                            </button>
+                        </div>
+
+                        <div class="row-between">
+                            <div>
+                                <div id="ui-today-date" class="date-kicker">--</div>
+                                <h1 id="ui-today-heading" class="page-title">Daily Fortune</h1>
+                            </div>
+                            <div class="pillar-badge-right">
+                                <div id="ui-day-pillar-label" class="date-kicker" style="font-size: 9px;">Day Pillar</div>
+                                <div id="ui-today-cn" class="pillar-cn-gold">--</div>
+                                <div id="ui-today-en" class="pillar-sub-text">--</div>
+                            </div>
+                        </div>
+
+                        <!-- Khmer Lunar Date + BE + Uposatha -->
+                        <div class="lunar-bar">
+                            <div class="lunar-info">
+                                <span id="ui-lunar-date">--</span>
+                                <span id="ui-be-year" class="lunar-be">--</span>
+                            </div>
+                            <span id="ui-uposatha-badge" class="pill-badge badge-neutral">--</span>
+                        </div>
+
+                        <!-- Hero Luck Score Ring -->
+                        <div class="card-hero">
+                            <div class="hero-flex">
+                                <div class="ring-wrap">
+                                    <svg class="ring-svg" viewBox="0 0 112 112" aria-hidden="true">
+                                        <circle cx="56" cy="56" r="46" stroke="rgba(255,255,255,0.08)" stroke-width="9" fill="none"></circle>
+                                        <circle id="ui-luck-ring" class="ring-progress" cx="56" cy="56" r="46" stroke="#e5b95c" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="289.03" stroke-dashoffset="289.03"></circle>
+                                    </svg>
+                                    <div class="ring-center">
+                                        <div id="ui-luck-score" class="ring-score">--</div>
+                                        <div id="ui-luck-pct-label" class="ring-caption">Luck %</div>
+                                    </div>
+                                </div>
+                                <div class="hero-info">
+                                    <span id="ui-luck-badge" class="pill-badge badge-balanced">--</span>
+                                    <div id="ui-luck-title" class="hero-title">--</div>
+                                    <div id="ui-luck-desc" class="hero-desc">--</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3 Meta Chips -->
+                        <div class="meta-grid">
+                            <div class="meta-chip">
+                                <span id="ui-meta-color-lbl" class="meta-label">Lucky Color</span>
+                                <span class="meta-val">
+                                    <span id="ui-lucky-color-dot" class="color-dot"></span>
+                                    <span id="ui-lucky-color-val">--</span>
+                                </span>
+                            </div>
+                            <div class="meta-chip">
+                                <span id="ui-meta-dir-lbl" class="meta-label">Direction</span>
+                                <span id="ui-lucky-dir-val" class="meta-val">--</span>
+                            </div>
+                            <div class="meta-chip">
+                                <span id="ui-meta-num-lbl" class="meta-label">Lucky No.</span>
+                                <span id="ui-lucky-num-val" class="meta-val" style="color: var(--gold-bright);">--</span>
+                            </div>
+                        </div>
+
+                        <!-- 1-Tap Copy Daily Summary -->
+                        <button type="button" id="btn-copy-summary" class="btn-copy-summary">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            <span id="ui-copy-summary-lbl">Copy Daily Summary</span>
+                        </button>
+
+                        <!-- 7-Day Luck Forecast Strip -->
+                        <div id="ui-forecast-label" class="section-label">7-Day Luck Forecast</div>
+                        <div id="ui-forecast-strip" class="forecast-strip"></div>
+
+                        <!-- Daily Outlook -->
+                        <div id="ui-outlook-label" class="section-label">Daily Outlook</div>
+                        <div class="stack-10">
+                            <div class="card breakdown-card">
+                                <div class="icon-box icon-gold">
+                                    <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                                </div>
+                                <div class="bd-body">
+                                    <div class="row-between">
+                                        <span id="ui-career-title" class="bd-title">Career &amp; Finance</span>
+                                        <span id="ui-career-score" class="bd-score" style="color: var(--gold-bright);">--</span>
+                                    </div>
+                                    <p id="ui-career-text" class="bd-text">--</p>
+                                </div>
+                            </div>
+                            <div class="card breakdown-card">
+                                <div class="icon-box icon-jade">
+                                    <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <div class="bd-body">
+                                    <div class="row-between">
+                                        <span id="ui-rel-title" class="bd-title">Relationships</span>
+                                        <span id="ui-rel-score" class="bd-score" style="color: var(--jade);">--</span>
+                                    </div>
+                                    <p id="ui-rel-text" class="bd-text">--</p>
+                                </div>
+                            </div>
+                            <div class="card breakdown-card">
+                                <div class="icon-box icon-cyan">
+                                    <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                </div>
+                                <div class="bd-body">
+                                    <div class="row-between">
+                                        <span id="ui-energy-title" class="bd-title">Energy &amp; Focus</span>
+                                        <span id="ui-energy-score" class="bd-score" style="color: var(--cyan);">--</span>
+                                    </div>
+                                    <p id="ui-energy-text" class="bd-text">--</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Health & Wellness + Best Time for Workouts & Recovery -->
+                        <div id="ui-health-section-label" class="section-label">Health &amp; Wellness</div>
+                        <div class="card-health">
+                            <div class="breakdown-card">
+                                <div class="icon-box icon-teal">
+                                    <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                                </div>
+                                <div class="bd-body">
+                                    <div class="row-between">
+                                        <span id="ui-health-title" class="bd-title">Health &amp; Wellness</span>
+                                        <span id="ui-health-badge" class="pill-badge badge-lucky">--</span>
+                                    </div>
+                                    <div id="ui-health-tailor" class="tailor-pill">--</div>
+                                    <p id="ui-health-text" class="bd-text">--</p>
+                                </div>
+                            </div>
+                            <div class="health-focus-row">
+                                <span id="ui-health-focus-lbl" style="color: var(--text-secondary);">Element &amp; Organ Focus</span>
+                                <span id="ui-health-focus-val" style="font-weight: 600; color: var(--teal);">--</span>
+                            </div>
+                            <div class="health-tips-grid">
+                                <div class="health-tip-item">
+                                    <span id="ui-tip-hydration-lbl" class="health-tip-label">Hydration</span>
+                                    <span id="ui-tip-hydration-val">--</span>
+                                </div>
+                                <div class="health-tip-item">
+                                    <span id="ui-tip-exercise-lbl" class="health-tip-label">Light Exercise</span>
+                                    <span id="ui-tip-exercise-val">--</span>
+                                </div>
+                                <div class="health-tip-item">
+                                    <span id="ui-tip-rest-lbl" class="health-tip-label">Rest</span>
+                                    <span id="ui-tip-rest-val">--</span>
+                                </div>
+                                <div class="health-tip-item">
+                                    <span id="ui-tip-nutrition-lbl" class="health-tip-label">Nutrition</span>
+                                    <span id="ui-tip-nutrition-val">--</span>
+                                </div>
+                            </div>
+                            <div class="workout-section">
+                                <div id="ui-workout-section-title" class="workout-section-title">Best Time for Workouts &amp; Recovery</div>
+                                <div class="workout-grid">
+                                    <div class="workout-mini is-w">
+                                        <div class="workout-head">
+                                            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                            <span id="ui-workout-lbl">Workout</span>
+                                        </div>
+                                        <div id="ui-workout-time" class="workout-time">--</div>
+                                        <div id="ui-workout-branch" class="workout-branch">--</div>
+                                        <div id="ui-workout-desc" class="workout-desc">--</div>
+                                    </div>
+                                    <div class="workout-mini is-r">
+                                        <div class="workout-head">
+                                            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                                            <span id="ui-recovery-lbl">Recovery</span>
+                                        </div>
+                                        <div id="ui-recovery-time" class="workout-time">--</div>
+                                        <div id="ui-recovery-branch" class="workout-branch">--</div>
+                                        <div id="ui-recovery-desc" class="workout-desc">--</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Daily Outfit & Accessory Color Guide -->
+                        <div class="card">
+                            <div class="row-between">
+                                <span id="ui-outfit-heading" class="bd-title">Daily Outfit &amp; Accessory Guide</span>
+                                <span id="ui-outfit-el-tag" class="pill-badge badge-balanced">--</span>
+                            </div>
+                            <div class="swatch-grid">
+                                <div class="swatch-card">
+                                    <div id="ui-swatch-primary" class="swatch-circle"></div>
+                                    <span id="ui-swatch-primary-role" class="swatch-role">Primary</span>
+                                    <span id="ui-swatch-primary-name" class="swatch-name">--</span>
+                                    <span id="ui-swatch-primary-item" class="swatch-item">Shirt / Top</span>
+                                </div>
+                                <div class="swatch-card">
+                                    <div id="ui-swatch-accent" class="swatch-circle"></div>
+                                    <span id="ui-swatch-accent-role" class="swatch-role">Accent</span>
+                                    <span id="ui-swatch-accent-name" class="swatch-name">--</span>
+                                    <span id="ui-swatch-accent-item" class="swatch-item">Watch / Belt</span>
+                                </div>
+                                <div class="swatch-card">
+                                    <div id="ui-swatch-avoid" class="swatch-circle"></div>
+                                    <span id="ui-swatch-avoid-role" class="swatch-role">Avoid</span>
+                                    <span id="ui-swatch-avoid-name" class="swatch-name">--</span>
+                                    <span id="ui-swatch-avoid-item" class="swatch-item">Skip Today</span>
+                                </div>
+                            </div>
+                            <p id="ui-outfit-reason" class="bd-text" style="margin-top: 9px;">--</p>
+                        </div>
+
+                        <!-- Couple Daily Harmony -->
+                        <div id="ui-harmony-card" class="card-harmony">
+                            <div class="row-between">
+                                <div>
+                                    <div id="ui-harmony-heading" class="bd-title">Couple Daily Harmony</div>
+                                    <div id="ui-harmony-sub" class="brand-sub">--</div>
+                                </div>
+                                <span id="ui-harmony-badge" class="pill-badge badge-balanced">--</span>
+                            </div>
+                            <div class="harmony-track">
+                                <div id="ui-harmony-fill" class="harmony-fill" style="width: 75%;"></div>
+                            </div>
+                            <div class="row-between">
+                                <span id="ui-harmony-tip" class="bd-text" style="margin-top: 0;">--</span>
+                                <span id="ui-harmony-score-txt" class="bd-score" style="color: var(--rose);">--</span>
+                            </div>
+                        </div>
+
+                        <!-- Personalized Things to Avoid Today -->
+                        <div class="card-avoid">
+                            <div class="avoid-header">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                <span id="ui-avoid-heading">Things to Avoid Today</span>
+                            </div>
+                            <ul id="ui-avoid-list" class="avoid-list"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: LUCKY HOURS -->
+                <section id="tab-hours" class="tab-pane">
+                    <div class="stack-14">
+                        <div class="copyright-banner">FULLY RESERVED RIGHT BY MR. PUNG SENGHOR</div>
+
+                        <!-- 3-Profile Switcher (Me / Spouse / Child) -->
+                        <div class="profile-switcher" role="tablist" aria-label="Profile Switcher">
+                            <button type="button" class="switch-pill active" data-profile="primary">
+                                <span class="switch-dot"></span>
+                                <span class="lbl-switch-me">Me</span>
+                            </button>
+                            <button type="button" class="switch-pill is-spouse" data-profile="spouse">
+                                <span class="switch-dot"></span>
+                                <span class="lbl-switch-spouse">Spouse</span>
+                            </button>
+                            <button type="button" class="switch-pill is-child" data-profile="child">
+                                <span class="switch-dot"></span>
+                                <span class="lbl-switch-child">Child</span>
+                            </button>
+                        </div>
+
+                        <!-- Important Alignment Checker -->
+                        <div class="card-checker">
+                            <div id="ui-checker-heading" class="bd-title" style="color: var(--gold-bright);">Important Alignment Checker</div>
+                            <div id="ui-checker-sub" class="brand-sub">Meetings, big decisions &amp; purchases</div>
+                            <div class="form-group" style="margin-top: 10px;">
+                                <label for="checker-purpose" id="ui-checker-purpose-lbl" class="form-label">Purpose</label>
+                                <select id="checker-purpose" class="form-control">
+                                    <option value="meeting" id="opt-purpose-meeting">Meeting</option>
+                                    <option value="decision" id="opt-purpose-decision">Big Decision</option>
+                                    <option value="purchase" id="opt-purpose-purchase">Purchase / Investment</option>
+                                </select>
+                            </div>
+                            <div class="checker-grid">
+                                <div class="form-group">
+                                    <label for="checker-date" id="ui-checker-date-lbl" class="form-label">Date</label>
+                                    <input type="date" id="checker-date" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="checker-hour" id="ui-checker-hour-lbl" class="form-label">Hour</label>
+                                    <select id="checker-hour" class="form-control"></select>
+                                </div>
+                            </div>
+                            <button type="button" id="btn-check-alignment" class="btn-primary" style="margin-top: 10px; padding: 11px;">Check Alignment</button>
+                            <div class="checker-result">
+                                <div class="row-between">
+                                    <span id="ui-checker-pillar" class="bd-title" style="color: var(--gold-bright);">--</span>
+                                    <span id="ui-checker-badge" class="pill-badge badge-balanced">--</span>
+                                </div>
+                                <p id="ui-checker-msg" class="bd-text" style="margin-top: 5px;">--</p>
+                            </div>
+                        </div>
+
+                        <div class="row-between">
+                            <div>
+                                <h2 id="ui-hours-heading" class="page-title">Lucky Hours</h2>
+                                <div id="ui-hours-sub" class="brand-sub">12 Earthly Branches • 24-Hour Timeline</div>
+                            </div>
+                            <div class="legend-row">
+                                <span class="legend-item" style="color: var(--jade);"><span class="legend-dot" style="background: var(--jade);"></span><span id="ui-leg-lucky">Lucky</span></span>
+                                <span class="legend-item" style="color: var(--coral);"><span class="legend-dot" style="background: var(--coral);"></span><span id="ui-leg-avoid">Avoid</span></span>
+                            </div>
+                        </div>
+
+                        <div class="card row-between" style="border-color: rgba(52, 211, 153, 0.3);">
+                            <div>
+                                <div id="ui-best-lbl" class="date-kicker" style="color: var(--jade);">Best Lucky Window</div>
+                                <div id="ui-best-val" class="hero-title" style="margin-top: 3px;">--</div>
+                            </div>
+                            <span id="ui-best-badge" class="pill-badge badge-lucky">Lucky</span>
+                        </div>
+
+                        <div id="ui-hours-list" class="stack-10"></div>
+
+                        <!-- Monthly Best Day Calendar -->
+                        <div id="ui-cal-section-label" class="section-label">Monthly Best Day Calendar</div>
+                        <div class="card">
+                            <div class="cal-header-row">
+                                <button type="button" id="btn-cal-prev" class="cal-nav-btn" aria-label="Previous Month">‹</button>
+                                <div>
+                                    <div id="ui-cal-month-title" class="cal-month-title">--</div>
+                                    <div class="legend-row" style="justify-content: center; margin-top: 3px; font-size: 9.5px;">
+                                        <span class="legend-item" style="color: var(--gold-bright);"><span class="legend-dot" style="background: var(--gold);"></span><span id="ui-cal-leg-best">Best</span></span>
+                                        <span class="legend-item" style="color: var(--cyan);"><span class="legend-dot" style="background: var(--cyan);"></span><span id="ui-cal-leg-good">Good</span></span>
+                                        <span class="legend-item" style="color: var(--coral);"><span class="legend-dot" style="background: var(--coral);"></span><span id="ui-cal-leg-avoid">Avoid</span></span>
+                                    </div>
+                                </div>
+                                <button type="button" id="btn-cal-next" class="cal-nav-btn" aria-label="Next Month">›</button>
+                            </div>
+                            <div class="cal-goal-row" role="tablist">
+                                <button type="button" class="cal-goal-pill active" data-goal="all" id="cal-goal-all">All</button>
+                                <button type="button" class="cal-goal-pill" data-goal="meeting" id="cal-goal-meeting">Meeting</button>
+                                <button type="button" class="cal-goal-pill" data-goal="decision" id="cal-goal-decision">Decision</button>
+                                <button type="button" class="cal-goal-pill" data-goal="purchase" id="cal-goal-purchase">Purchase</button>
+                            </div>
+                            <div id="ui-cal-weekdays" class="cal-weekdays"></div>
+                            <div id="ui-calendar-grid" class="calendar-grid"></div>
+                            <div id="ui-cal-detail" class="cal-detail-box">
+                                <div class="row-between">
+                                    <span id="ui-cal-detail-date" class="bd-title" style="color: var(--gold-bright);">--</span>
+                                    <span id="ui-cal-detail-badge" class="pill-badge badge-balanced">--</span>
+                                </div>
+                                <div id="ui-cal-detail-pillar" class="brand-sub" style="margin-top: 2px;">--</div>
+                                <p id="ui-cal-detail-advice" class="bd-text" style="margin-top: 5px;">--</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: PILLARS -->
+                <section id="tab-pillars" class="tab-pane">
+                    <div class="stack-14">
+                        <div class="copyright-banner">FULLY RESERVED RIGHT BY MR. PUNG SENGHOR</div>
+
+                        <!-- 3-Profile Switcher (Me / Spouse / Child) -->
+                        <div class="profile-switcher" role="tablist" aria-label="Profile Switcher">
+                            <button type="button" class="switch-pill active" data-profile="primary">
+                                <span class="switch-dot"></span>
+                                <span class="lbl-switch-me">Me</span>
+                            </button>
+                            <button type="button" class="switch-pill is-spouse" data-profile="spouse">
+                                <span class="switch-dot"></span>
+                                <span class="lbl-switch-spouse">Spouse</span>
+                            </button>
+                            <button type="button" class="switch-pill is-child" data-profile="child">
+                                <span class="switch-dot"></span>
+                                <span class="lbl-switch-child">Child</span>
+                            </button>
+                        </div>
+
+                        <div class="row-between">
+                            <div>
+                                <h2 id="ui-pillars-heading" class="page-title">Four Pillars (BaZi)</h2>
+                                <div id="ui-pillars-sub" class="brand-sub">Your natal chart &amp; elemental balance</div>
+                            </div>
+                            <span id="ui-pillars-tst-badge" class="pill-badge badge-cyan" style="display: none;">TST</span>
+                        </div>
+
+                        <div id="ui-pillars-grid" class="pillars-grid"></div>
+
+                        <div class="card-hero" style="padding: 15px;">
+                            <div class="row-between">
+                                <span id="ui-dm-card-lbl" class="date-kicker" style="color: var(--gold-bright);">Day Master</span>
+                                <span id="ui-dm-el-pill" class="pill-badge badge-balanced">--</span>
+                            </div>
+                            <div id="ui-dm-title" class="hero-title">--</div>
+                            <p id="ui-dm-desc" class="hero-desc">--</p>
+                        </div>
+
+                        <div class="card">
+                            <div class="row-between">
+                                <span id="ui-elements-heading" class="section-label" style="padding: 0;">Five Elements Balance</span>
+                                <span id="ui-el-summary" class="brand-sub">--</span>
+                            </div>
+                            <div id="ui-elements-chart"></div>
+                        </div>
+
+                        <div id="ui-life-insights-label" class="section-label">BaZi Life Insights</div>
+                        <div id="ui-life-insights-list" class="stack-10"></div>
+
+                        <div class="card note-box">
+                            <svg width="18" height="18" fill="none" stroke="#e5b95c" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink: 0; margin-top: 2px;"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <div id="ui-solar-note">--</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: SETTINGS -->
+                <section id="tab-settings" class="tab-pane">
+                    <div class="stack-14">
+                        <div class="copyright-banner">FULLY RESERVED RIGHT BY MR. PUNG SENGHOR</div>
+
+                        <div>
+                            <h2 id="ui-settings-heading" class="page-title">Settings</h2>
+                            <div id="ui-settings-sub" class="brand-sub">Saved safely on this device</div>
+                        </div>
+
+                        <!-- Language & True Solar Time -->
+                        <div class="card stack-14">
+                            <div class="form-group">
+                                <label id="ui-lang-lbl" class="form-label">Language / ភាសា</label>
+                                <div class="lang-toggle">
+                                    <button type="button" id="btn-lang-en" class="lang-btn">English</button>
+                                    <button type="button" id="btn-lang-km" class="lang-btn">ខ្មែរ (Khmer)</button>
+                                </div>
+                            </div>
+
+                            <div style="border-top: 1px solid var(--border-subtle); padding-top: 12px;" class="stack-10">
+                                <div class="toggle-row">
+                                    <div>
+                                        <div id="ui-tst-heading" class="bd-title">True Solar Time</div>
+                                        <div id="ui-tst-sub" class="brand-sub">Adjust birth hour by longitude</div>
+                                    </div>
+                                    <label class="toggle-row" style="font-size: 12px; color: var(--text-secondary); cursor: pointer;">
+                                        <span id="ui-tst-enable-lbl">On</span>
+                                        <input type="checkbox" id="input-tst-enabled" class="switch-input">
+                                    </label>
+                                </div>
+                                <div id="tst-options-wrap" class="stack-10" style="display: none;">
+                                    <div class="form-group">
+                                        <label for="input-tst-city" id="ui-tst-city-lbl" class="form-label">City</label>
+                                        <select id="input-tst-city" class="form-control">
+                                            <option value="pp" id="opt-tst-pp">Phnom Penh (104.92°E, UTC+7)</option>
+                                            <option value="custom" id="opt-tst-custom">Custom City</option>
+                                        </select>
+                                    </div>
+                                    <div id="tst-custom-fields" class="checker-grid" style="margin-top: 0; display: none;">
+                                        <div class="form-group">
+                                            <label for="input-tst-lon" id="ui-tst-lon-lbl" class="form-label">Longitude (°E)</label>
+                                            <input type="number" step="0.01" id="input-tst-lon" class="form-control" placeholder="104.92">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="input-tst-utc" id="ui-tst-utc-lbl" class="form-label">UTC Offset</label>
+                                            <input type="number" step="0.5" id="input-tst-utc" class="form-control" placeholder="7">
+                                        </div>
+                                    </div>
+                                    <div class="tst-box">
+                                        <span id="ui-tst-offset-lbl" style="color: var(--text-secondary);">Solar Time Offset</span>
+                                        <span id="ui-tst-offset-val" style="font-weight: 700; color: var(--cyan);">0 min</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Primary Profile (Me) -->
+                        <div class="card stack-14">
+                            <div id="ui-me-heading" class="bd-title" style="color: var(--gold-bright);">My Profile (Primary)</div>
+                            <div class="form-group">
+                                <label for="input-name" id="ui-name-lbl" class="form-label">Display Name (Optional)</label>
+                                <input type="text" id="input-name" class="form-control" placeholder="Me">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-dob" id="ui-dob-lbl" class="form-label">Date of Birth</label>
+                                <div class="dob-pair">
+                                    <input type="date" id="input-dob" class="form-control" min="1900-01-01" max="2100-12-31">
+                                    <input type="text" id="input-dob-text" class="form-control dob-text-input" placeholder="YYYY-MM-DD" inputmode="numeric" maxlength="10" aria-label="Date of Birth YYYY-MM-DD">
+                                </div>
+                                <span id="ui-dob-hint" class="dob-hint">Pick a date or type YYYY-MM-DD</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-hour" id="ui-hour-lbl" class="form-label">Birth Hour (12 Double-Hours)</label>
+                                <select id="input-hour" class="form-control"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-gender" id="ui-gender-lbl" class="form-label">Gender</label>
+                                <select id="input-gender" class="form-control">
+                                    <option value="male" id="opt-male">Male</option>
+                                    <option value="female" id="opt-female">Female</option>
+                                </select>
+                            </div>
+                            <div class="stack-10">
+                                <button type="button" id="btn-save" class="btn-primary">Save Profile</button>
+                                <button type="button" id="btn-reset" class="btn-secondary">Reset Profile</button>
+                                <button type="button" id="btn-lock-app" class="btn-danger">Lock / Switch Key</button>
+                            </div>
+                        </div>
+
+                        <!-- Spouse Profile Editor -->
+                        <div class="card stack-14" style="border-color: rgba(251, 113, 133, 0.32);">
+                            <div class="toggle-row">
+                                <div>
+                                    <div id="ui-spouse-heading" class="bd-title" style="color: #fda4af;">Spouse Profile</div>
+                                    <div id="ui-spouse-sub" class="brand-sub">For Couple Daily Harmony &amp; profile swap</div>
+                                </div>
+                                <label class="toggle-row" style="font-size: 12px; color: var(--text-secondary); cursor: pointer;">
+                                    <span id="ui-spouse-enable-lbl">Show</span>
+                                    <input type="checkbox" id="input-spouse-enabled" class="switch-input">
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-spouse-name" id="ui-spouse-name-lbl" class="form-label">Display Name (Optional)</label>
+                                <input type="text" id="input-spouse-name" class="form-control" placeholder="Spouse">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-spouse-dob" id="ui-spouse-dob-lbl" class="form-label">Spouse Date of Birth</label>
+                                <div class="dob-pair">
+                                    <input type="date" id="input-spouse-dob" class="form-control" min="1900-01-01" max="2100-12-31">
+                                    <input type="text" id="input-spouse-dob-text" class="form-control dob-text-input" placeholder="YYYY-MM-DD" inputmode="numeric" maxlength="10" aria-label="Spouse Date of Birth YYYY-MM-DD">
+                                </div>
+                                <span id="ui-spouse-dob-hint" class="dob-hint">Pick a date or type YYYY-MM-DD</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-spouse-hour" id="ui-spouse-hour-lbl" class="form-label">Spouse Birth Hour</label>
+                                <select id="input-spouse-hour" class="form-control"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-spouse-gender" id="ui-spouse-gender-lbl" class="form-label">Spouse Gender</label>
+                                <select id="input-spouse-gender" class="form-control">
+                                    <option value="female" id="opt-spouse-female">Female</option>
+                                    <option value="male" id="opt-spouse-male">Male</option>
+                                </select>
+                            </div>
+                            <button type="button" id="btn-save-spouse" class="btn-secondary" style="border-color: rgba(251, 113, 133, 0.45); color: #fda4af;">Save Spouse Profile</button>
+                        </div>
+
+                        <!-- Child Profile Editor -->
+                        <div class="card stack-14" style="border-color: rgba(52, 211, 153, 0.32);">
+                            <div>
+                                <div id="ui-child-heading" class="bd-title" style="color: #6ee7b7;">Child Profile</div>
+                                <div id="ui-child-sub" class="brand-sub">Track your child's daily luck &amp; study hours</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-child-name" id="ui-child-name-lbl" class="form-label">Display Name (Optional)</label>
+                                <input type="text" id="input-child-name" class="form-control" placeholder="Child">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-child-dob" id="ui-child-dob-lbl" class="form-label">Child Date of Birth</label>
+                                <div class="dob-pair">
+                                    <input type="date" id="input-child-dob" class="form-control" min="1900-01-01" max="2100-12-31">
+                                    <input type="text" id="input-child-dob-text" class="form-control dob-text-input" placeholder="YYYY-MM-DD" inputmode="numeric" maxlength="10" aria-label="Child Date of Birth YYYY-MM-DD">
+                                </div>
+                                <span id="ui-child-dob-hint" class="dob-hint">Pick a date or type YYYY-MM-DD</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-child-hour" id="ui-child-hour-lbl" class="form-label">Child Birth Hour</label>
+                                <select id="input-child-hour" class="form-control"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-child-gender" id="ui-child-gender-lbl" class="form-label">Child Gender</label>
+                                <select id="input-child-gender" class="form-control">
+                                    <option value="female" id="opt-child-female">Female</option>
+                                    <option value="male" id="opt-child-male">Male</option>
+                                </select>
+                            </div>
+                            <button type="button" id="btn-save-child" class="btn-secondary" style="border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7;">Save Child Profile</button>
+                        </div>
+
+                        <div class="card">
+                            <div id="ui-install-title" class="bd-title">Install on Home Screen (Android &amp; iOS)</div>
+                            <div class="install-steps">
+                                <div id="ui-install-1">1. <strong>Android (Chrome):</strong> Tap <strong>⋮</strong> → <strong>"Add to Home screen"</strong>.</div>
+                                <div id="ui-install-2">2. <strong>iPhone (Safari):</strong> Tap <strong>Share</strong> → <strong>"Add to Home Screen"</strong>.</div>
+                                <div id="ui-install-3">3. Open from your home screen for the full-screen app icon experience.</div>
+                            </div>
+                        </div>
+
+                        <div class="version-card">
+                            <span id="ui-version-lbl" class="bd-title" style="color: var(--text-secondary);">App Version</span>
+                            <span id="ui-version-badge" class="pill-badge badge-balanced">Version 3.0</span>
+                        </div>
+
+                        <div class="dev-card">
+                            <div id="ui-dev-heading" class="bd-title" style="color: var(--gold-bright);">Developer Information</div>
+                            <div class="dev-row">
+                                <span id="ui-dev-name-lbl" class="dev-label">Developer</span>
+                                <span class="dev-val">Senghor Pung</span>
+                            </div>
+                            <div class="dev-row">
+                                <span id="ui-dev-tel-lbl" class="dev-label">Tel</span>
+                                <a href="tel:078700619" class="dev-link">078700619</a>
+                            </div>
+                            <div class="dev-row">
+                                <span id="ui-dev-email-lbl" class="dev-label">Email</span>
+                                <a href="mailto:Senghor.pung@gmail.com" class="dev-link">Senghor.pung@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <div id="ui-toast" class="toast">Saved</div>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav" aria-label="Primary Navigation">
+                <button type="button" class="nav-btn active" data-tab="today">
+                    <span class="nav-pill">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </span>
+                    <span id="ui-nav-today" class="nav-label">Today</span>
+                </button>
+                <button type="button" class="nav-btn" data-tab="hours">
+                    <span class="nav-pill">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </span>
+                    <span id="ui-nav-hours" class="nav-label">Lucky Hours</span>
+                </button>
+                <button type="button" class="nav-btn" data-tab="pillars">
+                    <span class="nav-pill">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+                    </span>
+                    <span id="ui-nav-pillars" class="nav-label">Pillars</span>
+                </button>
+                <button type="button" class="nav-btn" data-tab="settings">
+                    <span class="nav-pill">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </span>
+                    <span id="ui-nav-settings" class="nav-label">Settings</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            'use strict';
+
+            var STORAGE_KEY = 'bazi_daily_fortune_v3_full';
+            var AUTH_KEY = 'bazi_sub_unlocked_key';
+            var LANG_KEY = 'bazi_app_lang';
+            var TAB_ORDER = ['today', 'hours', 'pillars', 'settings'];
+            var VALID_KEYS = [
+                'SENGHOR-2027-001', 'BAZI-VIP-888', 'BAZI-FRIEND-101', 'BAZI-FAMILY-2027',
+                'BAZI-FRIEND-102', 'BAZI-FRIEND-103', 'BAZI-VIP-999', 'BAZI-GOLD-2027',
+                'BAZI-LUCKY-777', 'SENGHOR-2027-002'
+            ];
+            var DEFAULT_SPOUSE = { name: '', dob: '1988-09-23', hour: 0, gender: 'female' };
+            var DEFAULT_CHILD = { name: '', dob: '2023-10-26', hour: 9, gender: 'female' };
+
+            var STEMS = [
+                { cn: '甲', en: 'Jia', km: 'ជា', el: 'Wood', pol: 'Yang' },
+                { cn: '乙', en: 'Yi', km: 'អ៊ី', el: 'Wood', pol: 'Yin' },
+                { cn: '丙', en: 'Bing', km: 'ប៊ីង', el: 'Fire', pol: 'Yang' },
+                { cn: '丁', en: 'Ding', km: 'ឌីង', el: 'Fire', pol: 'Yin' },
+                { cn: '戊', en: 'Wu', km: 'អ៊ូ', el: 'Earth', pol: 'Yang' },
+                { cn: '己', en: 'Ji', km: 'ជី', el: 'Earth', pol: 'Yin' },
+                { cn: '庚', en: 'Geng', km: 'ហ្គឹង', el: 'Metal', pol: 'Yang' },
+                { cn: '辛', en: 'Xin', km: 'ស៊ីន', el: 'Metal', pol: 'Yin' },
+                { cn: '壬', en: 'Ren', km: 'រិន', el: 'Water', pol: 'Yang' },
+                { cn: '癸', en: 'Gui', km: 'គួយ', el: 'Water', pol: 'Yin' }
+            ];
+
+            var BRANCHES = [
+                { cn: '子', en: 'Zi', animal: 'Rat', km: 'កណ្តុរ', el: 'Water', time: '23:00–00:59' },
+                { cn: '丑', en: 'Chou', animal: 'Ox', km: 'គោ', el: 'Earth', time: '01:00–02:59' },
+                { cn: '寅', en: 'Yin', animal: 'Tiger', km: 'ខ្លា', el: 'Wood', time: '03:00–04:59' },
+                { cn: '卯', en: 'Mao', animal: 'Rabbit', km: 'ទន្សាយ', el: 'Wood', time: '05:00–06:59' },
+                { cn: '辰', en: 'Chen', animal: 'Dragon', km: 'រោង', el: 'Earth', time: '07:00–08:59' },
+                { cn: '巳', en: 'Si', animal: 'Snake', km: 'ម្សាញ់', el: 'Fire', time: '09:00–10:59' },
+                { cn: '午', en: 'Wu', animal: 'Horse', km: 'មមី', el: 'Fire', time: '11:00–12:59' },
+                { cn: '未', en: 'Wei', animal: 'Goat', km: 'មមែ', el: 'Earth', time: '13:00–14:59' },
+                { cn: '申', en: 'Shen', animal: 'Monkey', km: 'វក', el: 'Metal', time: '15:00–16:59' },
+                { cn: '酉', en: 'You', animal: 'Rooster', km: 'រកា', el: 'Metal', time: '17:00–18:59' },
+                { cn: '戌', en: 'Xu', animal: 'Dog', km: 'ច', el: 'Earth', time: '19:00–20:59' },
+                { cn: '亥', en: 'Hai', animal: 'Pig', km: 'កុរ', el: 'Water', time: '21:00–22:59' }
+            ];
+
+            var ELEMENTS = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
+            var EL_HEX = { Wood: '#34d399', Fire: '#fb7185', Earth: '#e5b95c', Metal: '#cbd5e1', Water: '#38bdf8' };
+            var EL_NUMS = { Wood: '3, 8', Fire: '2, 7', Earth: '5, 0', Metal: '4, 9', Water: '1, 6' };
+
+            var I18N = {
+                en: {
+                    appTitle: 'BaZi Destiny', appSub: 'Daily Four Pillars',
+                    switchMe: 'Me', switchSpouse: 'Spouse', switchChild: 'Child',
+                    navToday: 'Today', navHours: 'Lucky Hours', navPillars: 'Pillars', navSettings: 'Settings',
+                    todayHeading: 'Daily Fortune', dayPillarLabel: 'Day Pillar', luckPct: 'Luck %',
+                    ratingLucky: 'Favorable', ratingBalanced: 'Balanced', ratingAvoid: 'Caution',
+                    metaColor: 'Lucky Color', metaDir: 'Direction', metaNum: 'Lucky No.',
+                    copySummaryBtn: 'Copy Daily Summary', toastCopied: 'Daily summary copied!',
+                    forecastLabel: '7-Day Luck Forecast', todayShort: 'Today',
+                    shortDays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                    calWeekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    outlookLabel: 'Daily Outlook', careerTitle: 'Career & Finance', relTitle: 'Relationships', energyTitle: 'Energy & Focus',
+                    healthSectionLabel: 'Health & Wellness', healthTitle: 'Health & Wellness', healthFocusLbl: 'Element & Organ Focus',
+                    tipHydrationLbl: 'Hydration', tipExerciseLbl: 'Light Exercise', tipRestLbl: 'Rest', tipNutritionLbl: 'Nutrition',
+                    healthStatusOptimal: 'Optimal', healthStatusSteady: 'Balanced', healthStatusCare: 'Take Care',
+                    tailorPill: function (dmName, weakName) { return 'Tailored to ' + dmName + ' chart • Low ' + weakName; },
+                    workoutSectionTitle: 'Best Time for Workouts & Recovery', workoutLbl: 'Workout', recoveryLbl: 'Recovery',
+                    workoutTips: {
+                        Wood: 'Brisk walking, outdoor jog, or dynamic stretching.',
+                        Fire: 'Treadmill cardio, cycling, or energizing HIIT.',
+                        Earth: 'Steady strength training, core work, or brisk walk.',
+                        Metal: 'Posture workouts, resistance bands, or light cardio.',
+                        Water: 'Swimming, fluid yoga, or low-impact cycling.'
+                    },
+                    recoveryTips: {
+                        Wood: 'Eye rest, shoulder release & herbal tea before bed.',
+                        Fire: 'Cool shower, calm breathing & dim lights early.',
+                        Earth: 'Gentle stretching, warm foot soak & regular sleep.',
+                        Metal: 'Deep breathing, chest stretch & quiet room rest.',
+                        Water: 'Lower-back stretch, warm hydration & early sleep.'
+                    },
+                    healthFocus: { Wood: 'Wood • Liver & Eyes', Fire: 'Fire • Heart & Circulation', Earth: 'Earth • Stomach & Spleen', Metal: 'Metal • Lungs & Skin', Water: 'Water • Kidneys & Back' },
+                    healthTips: {
+                        Wood: { summary: 'Support smooth Wood Qi with gentle stretching and eye breaks.', hydration: 'Warm water with lemon or chrysanthemum tea.', exercise: '20-min outdoor walk or shoulder stretch.', rest: 'Rest eyes 5 minutes every hour.', nutrition: 'Leafy greens and light sour flavors.' },
+                        Fire: { summary: 'Keep Fire energy calm and avoid overheating or rushing.', hydration: 'Cool water regularly in the afternoon.', exercise: 'Relaxed evening stroll or deep breathing.', rest: 'Wind down early with dimmed lights.', nutrition: 'Fresh fruit and light hydrating meals.' },
+                        Earth: { summary: 'Ground yourself with regular meal times and calm focus.', hydration: 'Room-temp water or mild ginger tea.', exercise: 'Gentle walk after lunch.', rest: 'Take a quiet 10-min pause after meals.', nutrition: 'Warm soups, root veggies, whole grains.' },
+                        Metal: { summary: 'Nourish clear breathing and keep your posture open.', hydration: 'Warm herbal tea or honey water.', exercise: 'Chest-opening stretches in fresh air.', rest: 'Sleep in a tidy, ventilated room.', nutrition: 'Pears, radish, almonds, warm broths.' },
+                        Water: { summary: 'Protect deep reserves by keeping warm and paced.', hydration: 'Sip warm water steadily all day.', exercise: 'Gentle lower-back stretch or yoga.', rest: 'Aim for 30 extra minutes of sleep.', nutrition: 'Black sesame, beans, warm stews.' }
+                    },
+                    outfitHeading: 'Daily Outfit & Accessory Guide',
+                    swatchPrimaryRole: 'Primary', swatchAccentRole: 'Accent', swatchAvoidRole: 'Avoid',
+                    swatchPrimaryItem: 'Shirt / Top', swatchAccentItem: 'Watch / Belt', swatchAvoidItem: 'Skip Today',
+                    outfitReason: function (r, c, a) { return 'Wear ' + r + ' to nourish your Day Master, add ' + c + ' for balance, and limit ' + a + ' today.'; },
+                    harmonyHeading: 'Couple Daily Harmony', harmonyGreat: 'Great Synergy', harmonyBalanced: 'Balanced', harmonyMindful: 'Mindful Talk',
+                    harmonyTipGreat: 'Both charts align warmly with today\'s flow—great for shared plans or dinner.',
+                    harmonyTipBalanced: 'Steady energy between you both. Simple gestures keep the day smooth.',
+                    harmonyTipMindful: 'Slight tension today. Be patient, listen gently, and avoid rushing talks.',
+                    uposathaHoly: 'Buddhist Holy Day (ថ្ងៃសីល)', uposathaRegular: 'Regular Day',
+                    lunarWaxing: 'Waxing', lunarWaning: 'Waning',
+                    lunarMonths: ['Migasira', 'Phussa', 'Magha', 'Phalgun', 'Chaitra', 'Pisakh', 'Jestha', 'Asadha', 'Sravana', 'Bhadrapada', 'Assuj', 'Kattika'],
+                    avoidHeading: 'Things to Avoid Today',
+                    avoidByRel: {
+                        Companion: 'Avoid stubborn power struggles or competing unnecessarily with peers today.',
+                        Resource: 'Avoid overthinking, procrastinating, or turning down helpful advice today.',
+                        Output: 'Avoid blunt criticism or overspending on impulse ideas today.',
+                        Wealth: 'Avoid risky financial bets, lending money casually, or rushing contracts.',
+                        Influence: 'Avoid resisting structure or picking fights with authority figures today.'
+                    },
+                    avoidYearClash: function (b) { return 'Extra travel & social caution: today\'s ' + b + ' branch clashes with your Year Branch.'; },
+                    checkerHeading: 'Important Alignment Checker', checkerSub: 'Meetings, big decisions & purchases',
+                    checkerPurposeLbl: 'Purpose', purposeMeeting: 'Meeting', purposeDecision: 'Big Decision', purposePurchase: 'Purchase / Investment',
+                    checkerDateLbl: 'Date', checkerHourLbl: 'Hour', checkerBtn: 'Check Alignment',
+                    verdictFavorable: 'Favorable', verdictNeutral: 'Neutral', verdictCaution: 'Avoid',
+                    checkerMsgs: {
+                        meeting: { good: 'Strong harmony for negotiations, presentations, and building trust.', mid: 'Neutral flow. Stick to a clear agenda and confirm agreements in writing.', bad: 'Clash energy present. Reschedule critical meetings or stay extra calm.' },
+                        decision: { good: 'Clear focus and supportive timing for committing to key plans.', mid: 'Review all facts carefully before making long-term commitments.', bad: 'High chance of blind spots or pressure. Delay major decisions if possible.' },
+                        purchase: { good: 'Favorable wealth flow for valuable purchases or investments.', mid: 'Compare prices carefully and avoid impulse add-ons before paying.', bad: 'Risk of hidden costs or regret. Hold off on big spending today.' }
+                    },
+                    hoursHeading: 'Lucky Hours', hoursSub: '12 Earthly Branches • 24-Hour Timeline',
+                    legLucky: 'Lucky', legAvoid: 'Avoid', bestLbl: 'Best Lucky Window',
+                    statusLucky: 'Lucky', statusNeutral: 'Neutral', statusAvoid: 'Avoid', nowTag: 'NOW',
+                    hourLuckyDesc: 'Favorable flow for meetings, decisions & focus.',
+                    hourNeutralDesc: 'Steady period for routine work and planning.',
+                    hourAvoidDesc: 'Clash hour: pause big decisions and stay calm.',
+                    calSectionLabel: 'Monthly Best Day Calendar',
+                    calLegBest: 'Best', calLegGood: 'Good', calLegAvoid: 'Avoid',
+                    calGoalAll: 'All', calGoalMeeting: 'Meeting', calGoalDecision: 'Decision', calGoalPurchase: 'Purchase',
+                    calAdviceGood: 'Strong day for this goal. Move forward with confidence.',
+                    calAdviceMid: 'Balanced day. Double-check details and stay steady.',
+                    calAdviceBad: 'Clash or tension present. Postpone major moves if possible.',
+                    pillarsHeading: 'Four Pillars (BaZi)', pillarsSub: 'Natal chart & elemental balance',
+                    pillarNames: ['Hour', 'Day (Self)', 'Month', 'Year'], dmLbl: 'Day Master (Self Element)',
+                    elHeading: 'Five Elements Balance', strong: 'Strong', low: 'Low',
+                    lifeInsightsLabel: 'BaZi Life Insights',
+                    insightSelfTitle: 'Myself (Day Master)', insightFamilyTitle: 'Family / Couple',
+                    insightChildrenTitle: 'Children & Legacy', insightWorkTitle: 'Boss / Colleagues',
+                    insightTipPrefix: 'Tip: ',
+                    branchStyles: {
+                        Water: 'Adaptable and intuitive in relationships; you value deep trust and quiet understanding.',
+                        Earth: 'Steady, loyal, and protective; you build a secure and dependable home.',
+                        Wood: 'Growth-minded and encouraging; you thrive when both partners share future goals.',
+                        Fire: 'Warm, expressive, and affectionate; you bring energy and joy to family life.',
+                        Metal: 'Principled and clear; you appreciate honesty, respect, and well-kept promises.'
+                    },
+                    solarNote: '<strong>Solar Term Note:</strong> Simplified calculation using solar year start around Feb 4 (Li Chun) and approximate solar month boundaries. Enable True Solar Time in Settings to adjust birth hour by longitude.',
+                    settingsHeading: 'Settings', settingsSub: 'Saved safely on this device',
+                    langLbl: 'Language / ភាសា',
+                    tstHeading: 'True Solar Time', tstSub: 'Adjust birth hour by longitude', tstEnableLbl: 'On',
+                    tstCityLbl: 'City', tstPP: 'Phnom Penh (104.92°E, UTC+7)', tstCustom: 'Custom City',
+                    tstLonLbl: 'Longitude (°E)', tstUtcLbl: 'UTC Offset', tstOffsetLbl: 'Solar Time Offset',
+                    meHeading: 'My Profile (Primary)', nameLbl: 'Display Name (Optional)',
+                    dobLbl: 'Date of Birth', hourLbl: 'Birth Hour (12 Double-Hours)',
+                    genderLbl: 'Gender', male: 'Male', female: 'Female',
+                    saveBtn: 'Save Profile', resetBtn: 'Reset Profile', lockAppBtn: 'Lock / Switch Key',
+                    spouseHeading: 'Spouse Profile', spouseSub: 'For Couple Daily Harmony & profile swap', spouseEnableLbl: 'Show',
+                    spouseDobLbl: 'Spouse Date of Birth', spouseHourLbl: 'Spouse Birth Hour', spouseGenderLbl: 'Spouse Gender', spouseSaveBtn: 'Save Spouse Profile',
+                    childHeading: 'Child Profile', childSub: 'Track your child\'s daily luck & study hours',
+                    childDobLbl: 'Child Date of Birth', childHourLbl: 'Child Birth Hour', childGenderLbl: 'Child Gender', childSaveBtn: 'Save Child Profile',
+                    installTitle: 'Install on Home Screen (Android & iOS)',
+                    install1: '1. <strong>Android (Chrome):</strong> Tap <strong>⋮</strong> → <strong>"Add to Home screen"</strong>.',
+                    install2: '2. <strong>iPhone (Safari):</strong> Tap <strong>Share</strong> → <strong>"Add to Home Screen"</strong>.',
+                    install3: '3. Open from your home screen for the full-screen app icon experience.',
+                    versionLbl: 'App Version', versionBadge: 'Version 3.0',
+                    devHeading: 'Developer Information', devNameLbl: 'Developer', devTelLbl: 'Tel', devEmailLbl: 'Email',
+                    lockTitle: 'Subscription Required', lockSub: 'Enter your authorized subscription key to unlock BaZi Daily Fortune.',
+                    lockKeyLbl: 'Subscription Key', lockBtn: 'Unlock App', lockContactTitle: 'Request Access From Developer',
+                    lockInvalid: 'Invalid subscription key. Please contact Senghor Pung.',
+                    setupTitle: 'Set Up Your Birth Profile', setupSub: 'Enter your own date and hour of birth for personalized daily luck, health, and avoid tips.',
+                    dobHint: 'Pick a date or type YYYY-MM-DD (e.g. 1986-03-08)',
+                    setupBtn: 'Save & View My Daily BaZi',
+                    toastSaved: 'Profile saved & recalculated', toastSpouseSaved: 'Spouse profile saved', toastChildSaved: 'Child profile saved',
+                    toastReset: 'Profile cleared. Enter your birth date.', toastLang: 'Language switched to English',
+                    toastInvalid: 'Please select a valid date', toastLocked: 'App locked. Enter a key to unlock.',
+                    toastUnlocked: 'Welcome! Subscription verified.',
+                    toastSwitched: function (n) { return 'Viewing: ' + n; },
+                    elNames: { Wood: 'Wood', Fire: 'Fire', Earth: 'Earth', Metal: 'Metal', Water: 'Water' },
+                    polNames: { Yang: 'Yang', Yin: 'Yin' },
+                    colors: { Wood: 'Jade', Fire: 'Crimson', Earth: 'Gold', Metal: 'Silver', Water: 'Blue' },
+                    dirs: { Wood: 'East', Fire: 'South', Earth: 'Center/SW', Metal: 'West', Water: 'North' },
+                    relNames: { Companion: 'Companion', Resource: 'Resource', Output: 'Output', Wealth: 'Wealth', Influence: 'Influence' },
+                    relDescs: {
+                        Companion: 'Supportive peer energy — ideal for teamwork and confidence.',
+                        Resource: 'Nourishing energy — great for learning, rest, and mentorship.',
+                        Output: 'Expressive energy — strong for creativity and communication.',
+                        Wealth: 'Productive energy — favorable for steady financial progress.',
+                        Influence: 'Focused energy — calls for patience, discipline, and pacing.'
+                    },
+                    dayWord: 'Day', clashNote: ' A Day-Branch clash invites calm flexibility.', harmonyNote: ' Branch harmony supports smooth progress.',
+                    careerGood: 'Good momentum for closing tasks, clear negotiations, and planning.', careerWarn: 'Focus on routine execution and review details before committing.',
+                    relGood: 'Warm communication flows well. Connect with partners or friends.', relWarn: 'Listen carefully and avoid rushing sensitive conversations.',
+                    energyGood: 'Clarity is strong. Do demanding tasks inside your lucky hours.', energyWarn: 'Pace yourself with short breaks and stay well hydrated.',
+                    avoidClash: function (b) { return 'Avoid impulsive confrontations — today\'s ' + b + ' branch clashes with your Day Branch.'; },
+                    avoidArgs: 'Avoid unnecessary arguments over minor details, especially in Clash hours.',
+                    avoidRisk: 'Avoid high-risk financial bets or signing rushed agreements.',
+                    avoidLoad: function (el) { return 'Avoid overloading yourself with high-pressure ' + el + ' tasks late in the day.'; },
+                    dmProfiles: {
+                        Wood: { title: 'Growth & Vision', desc: 'Adaptable, principled, and resilient. You excel when building long-term ideas.' },
+                        Fire: { title: 'Warmth & Clarity', desc: 'Expressive, motivating, and bright. You inspire others and illuminate solutions.' },
+                        Earth: { title: 'Stability & Trust', desc: 'Grounded, reliable, and patient. You create enduring foundations for everyone.' },
+                        Metal: { title: 'Precision & Strength', desc: 'Decisive, structured, and principled. You focus sharply on what truly matters.' },
+                        Water: { title: 'Wisdom & Flow', desc: 'Intuitive, diplomatic, and resourceful. You navigate change with ease.' }
+                    }
+                },
+                km: {
+                    appTitle: 'ជោគជតាប៉ាជឺ', appSub: 'សសរទាំងបួនប្រចាំថ្ងៃ',
+                    switchMe: 'ខ្ញុំ', switchSpouse: 'គូស្នេហ៍', switchChild: 'កូន',
+                    navToday: 'ថ្ងៃនេះ', navHours: 'ម៉ោងល្អ', navPillars: 'សសរទាំងបួន', navSettings: 'ការកំណត់',
+                    todayHeading: 'ទស្សន៍ទាយប្រចាំថ្ងៃ', dayPillarLabel: 'សសរថ្ងៃ', luckPct: 'សំណាង %',
+                    ratingLucky: 'ល្អប្រសើរ', ratingBalanced: 'ធម្មតា', ratingAvoid: 'ប្រុងប្រយ័ត្ន',
+                    metaColor: 'ពណ៌នាំលាភ', metaDir: 'ទិសនាំលាភ', metaNum: 'លេខនាំលាភ',
+                    copySummaryBtn: 'ចម្លងសង្ខេបប្រចាំថ្ងៃ', toastCopied: 'បានចម្លងសង្ខេបប្រចាំថ្ងៃ!',
+                    forecastLabel: 'ការព្យាករណ៍សំណាង ៧ ថ្ងៃ', todayShort: 'ថ្ងៃនេះ',
+                    shortDays: ['អាទិត្យ', 'ចន្ទ', 'អង្គារ', 'ពុធ', 'ព្រហ', 'សុក្រ', 'សៅរ៍'],
+                    calWeekdays: ['ចន្ទ', 'អង្គារ', 'ពុធ', 'ព្រហ', 'សុក្រ', 'សៅរ៍', 'អាទិត្យ'],
+                    outlookLabel: 'ទិដ្ឋភាពប្រចាំថ្ងៃ', careerTitle: 'ការងារ និងហិរញ្ញវត្ថុ', relTitle: 'ទំនាក់ទំនង', energyTitle: 'ថាមពល និងស្មារតី',
+                    healthSectionLabel: 'សុខភាព និងសុខុមាលភាព', healthTitle: 'សុខភាព និងសុខុមាលភាព', healthFocusLbl: 'ធាតុ និងសរីរាង្គដែលត្រូវថែទាំ',
+                    tipHydrationLbl: 'ការផឹកទឹក', tipExerciseLbl: 'ហាត់ប្រាណស្រាលៗ', tipRestLbl: 'ការសម្រាក', tipNutritionLbl: 'អាហារូបត្ថម្ភ',
+                    healthStatusOptimal: 'ល្អប្រសើរ', healthStatusSteady: 'តុល្យភាព', healthStatusCare: 'គួរថែទាំ',
+                    tailorPill: function (dmName, weakName) { return 'ផ្ទាល់ខ្លួនសម្រាប់ធាតុ' + dmName + ' • ខ្សោយធាតុ' + weakName; },
+                    workoutSectionTitle: 'ពេលវេលាល្អសម្រាប់ហាត់ប្រាណ និងស្តារកម្លាំង', workoutLbl: 'ហាត់ប្រាណ', recoveryLbl: 'ស្តារកម្លាំង',
+                    workoutTips: {
+                        Wood: 'ដើរលឿនៗ រត់ពេលព្រឹក ឬពត់ខ្លួនស្រាលៗ។',
+                        Fire: 'រត់លើម៉ាស៊ីន ជិះកង់ ឬហាត់កាឌីយ៉ូ។',
+                        Earth: 'ហាត់លើកទម្ងន់ស្រាល ពង្រឹងស្នូលខ្លួន ឬដើរលឿន។',
+                        Metal: 'ហាត់តម្រង់ឥរិយាបថ ខ្សែយឺត ឬកាឌីយ៉ូស្រាល។',
+                        Water: 'ហែលទឹក យូហ្គាបត់បែន ឬជិះកង់ស្រាលៗ។'
+                    },
+                    recoveryTips: {
+                        Wood: 'សម្រាកភ្នែក បន្ធូរស្មា និងផឹកតែរុក្ខជាតិមុនគេង។',
+                        Fire: 'ងូតទឹកត្រជាក់ ដកដង្ហើមស្ងប់ និងបន្ថយពន្លឺភ្លើង។',
+                        Earth: 'ពត់ខ្លួនស្រាលៗ ត្រាំជើងទឹកក្តៅឧណ្ហៗ និងគេងទៀងពេល។',
+                        Metal: 'ដកដង្ហើមវែងៗ ពង្រីកទ្រូង និងសម្រាកក្នុងបន្ទប់ស្ងប់។',
+                        Water: 'ពត់ចង្កេះស្រាលៗ ផឹកទឹកក្តៅឧណ្ហៗ និងគេងពីព្រលប់។'
+                    },
+                    healthFocus: { Wood: 'ឈើ • ថ្លើម និងភ្នែក', Fire: 'ភ្លើង • បេះដូង និងចរន្តឈាម', Earth: 'ដី • ក្រពះ និងលំពែង', Metal: 'ដែក • សួត និងស្បែក', Water: 'ទឹក • តម្រងនោម និងខ្នង' },
+                    healthTips: {
+                        Wood: { summary: 'ជួយឱ្យថាមពលធាតុឈើរត់ស្រួលដោយពត់ខ្លួនស្រាលៗ។', hydration: 'ទឹកក្តៅឧណ្ហៗលាយក្រូចឆ្មារ ឬតែផ្កាគុយហួយ។', exercise: 'ដើរលេង ២០ នាទី ឬពត់ស្មាស្រាលៗ។', rest: 'សម្រាកភ្នែក ៥ នាទីរៀងរាល់មួយម៉ោង។', nutrition: 'បន្លែបៃតង និងរសជាតិជូរស្រាលៗ។' },
+                        Fire: { summary: 'រក្សាថាមពលធាតុភ្លើងឱ្យស្ងប់ ជៀសវាងភាពក្តៅក្រហាយ។', hydration: 'ផឹកទឹកឱ្យបានទៀងទាត់ពេលរសៀល។', exercise: 'ដើរលំហែពេលល្ងាច ឬដកដង្ហើមវែងៗ។', rest: 'បន្ថយពន្លឺភ្លើង និងសម្រាកពីព្រលប់។', nutrition: 'ផ្លែឈើស្រស់ និងអាហារងាយរំលាយ។' },
+                        Earth: { summary: 'ពង្រឹងលំនឹងរាងកាយដោយញ៉ាំអាហារឱ្យទៀងពេល។', hydration: 'ទឹកសីតុណ្ហភាពធម្មតា ឬតែខ្ញីស្រាលៗ។', exercise: 'ដើរយឺតៗក្រោយអាហារថ្ងៃត្រង់។', rest: 'សម្រាកស្ងប់ស្ងាត់ ១០ នាទីក្រោយញ៉ាំបាយ។', nutrition: 'ស៊ុបក្តៅៗ បន្លែមើម និងគ្រាប់ធញ្ញជាតិ។' },
+                        Metal: { summary: 'ថែទាំប្រព័ន្ធដង្ហើមឱ្យស្រឡះ និងឥរិយាបថត្រង់។', hydration: 'តែរុក្ខជាតិក្តៅឧណ្ហៗ ឬទឹកឃ្មុំ។', exercise: 'ពង្រីកទ្រូង និងស្រូបខ្យល់ពេលព្រឹក។', rest: 'គេងក្នុងបន្ទប់មានខ្យល់ចេញចូលល្អ។', nutrition: 'ផ្លែសារី ឆៃថាវ អាល់ម៉ុន និងស៊ុបក្តៅ។' },
+                        Water: { summary: 'ថែរក្សាថាមពលខាងក្នុងដោយរក្សាកម្តៅរាងកាយ។', hydration: 'ផឹកទឹកក្តៅឧណ្ហៗជាប្រចាំពេញមួយថ្ងៃ។', exercise: 'ហាត់ចលនាចង្កេះស្រាលៗ ឬយូហ្គា។', rest: 'បន្ថែម ៣០ នាទីសម្រាប់ការគេងយប់នេះ។', nutrition: 'ល្ងខ្មៅ សណ្តែក និងសម្លក្តៅៗ។' }
+                    },
+                    outfitHeading: 'មគ្គុទ្ទេសក៍សម្លៀកបំពាក់ និងគ្រឿងលម្អ',
+                    swatchPrimaryRole: 'ពណ៌ចម្បង', swatchAccentRole: 'ពណ៌លម្អ', swatchAvoidRole: 'គួរជៀសវាង',
+                    swatchPrimaryItem: 'អាវ / ឈុត', swatchAccentItem: 'នាឡិកា / ខ្សែក្រវាត់', swatchAvoidItem: 'ផ្អាកថ្ងៃនេះ',
+                    outfitReason: function (r, c, a) { return 'ស្លៀកពណ៌' + r + ' ជំនួយម្ចាស់ថ្ងៃ បន្ថែមពណ៌' + c + ' ដើម្បីតុល្យភាព និងកាត់បន្ថយពណ៌' + a + '។'; },
+                    harmonyHeading: 'ភាពចុះសម្រុងប្រចាំថ្ងៃជាមួយគូស្នេហ៍', harmonyGreat: 'សុខដុមរមនាខ្លាំង', harmonyBalanced: 'តុល្យភាពល្អ', harmonyMindful: 'គួរយោគយល់គ្នា',
+                    harmonyTipGreat: 'តារាងជតាទាំងពីរត្រូវធាតុគ្នាល្អណាស់ — ល្អសម្រាប់ដើរលេង ឬញ៉ាំអាហារជុំគ្នា។',
+                    harmonyTipBalanced: 'ថាមពលមានលំនឹងល្អ។ កាយវិការយកចិត្តទុកដាក់តិចតួចជួយឱ្យថ្ងៃនេះរលូន។',
+                    harmonyTipMindful: 'មានសម្ពាធបន្តិចថ្ងៃនេះ។ គួរអត់ធ្មត់ ស្តាប់គ្នា និងជៀសវាងការនិយាយប្រញាប់។',
+                    uposathaHoly: 'ថ្ងៃសីល', uposathaRegular: 'ថ្ងៃធម្មតា',
+                    lunarWaxing: 'កើត', lunarWaning: 'រោច',
+                    lunarMonths: ['មិគសិរ', 'បុស្ស', 'មាឃ', 'ផល្គុន', 'ចេត្រ', 'ពិសាខ', 'ជេស្ឋ', 'អាសាឍ', 'ស្រាពណ៍', 'ភទ្របទ', 'អស្សុជ', 'កត្តិក'],
+                    avoidHeading: 'អ្វីដែលគួរជៀសវាងថ្ងៃនេះ',
+                    avoidByRel: {
+                        Companion: 'ជៀសវាងការប្រកួតប្រជែងតឹងសរសៃក ឬរឹងរូសជាមួយមិត្តភក្តិថ្ងៃនេះ។',
+                        Resource: 'ជៀសវាងការគិតច្រើនពេក ការពន្យារពេល ឬការមិនស្តាប់ដំបូន្មានល្អ។',
+                        Output: 'ជៀសវាងពាក្យរិះគន់ត្រង់ពេក ឬចំណាយតាមអារម្មណ៍ថ្ងៃនេះ។',
+                        Wealth: 'ជៀសវាងការវិនិយោគប្រថុយប្រថាន ការឱ្យខ្ចីប្រាក់ ឬចុះកិច្ចសន្យាប្រញាប់។',
+                        Influence: 'ជៀសវាងការតតាំងជាមួយថ្នាក់លើ ឬការបំពានវិន័យថ្ងៃនេះ។'
+                    },
+                    avoidYearClash: function (b) { return 'ប្រយ័ត្នការធ្វើដំណើរ និងទំនាក់ទំនង៖ ថ្ងៃនេះ (' + b + ') ឆុងនឹងសសរឆ្នាំរបស់អ្នក។'; },
+                    checkerHeading: 'ពិនិត្យពេលវេលាសំខាន់', checkerSub: 'ប្រជុំ ការសម្រេចចិត្ត និងការទិញទ្រព្យ',
+                    checkerPurposeLbl: 'ប្រភេទកិច្ចការ', purposeMeeting: 'ប្រជុំ', purposeDecision: 'ការសម្រេចចិត្ត', purposePurchase: 'ការទិញទ្រព្យ / វិនិយោគ',
+                    checkerDateLbl: 'កាលបរិច្ឆេទ', checkerHourLbl: 'ម៉ោង', checkerBtn: 'ពិនិត្យភាពសមស្រប',
+                    verdictFavorable: 'ល្អប្រសើរ', verdictNeutral: 'ធម្មតា', verdictCaution: 'ជៀសវាង',
+                    checkerMsgs: {
+                        meeting: { good: 'ម៉ោងល្អខ្លាំងសម្រាប់ការចរចា បទបង្ហាញ និងបង្កើតទំនុកចិត្ត។', mid: 'ម៉ោងធម្មតា។ គួរមានរបៀបវារៈច្បាស់លាស់ និងកត់ត្រាការព្រមព្រៀង។', bad: 'មានថាមពលឆុង។ គួរលើកពេលប្រជុំសំខាន់ ឬរក្សាភាពស្ងប់ស្ងាត់។' },
+                        decision: { good: 'ស្មារតីភ្លឺថ្លា និងពេលវេលាគាំទ្រល្អសម្រាប់ការសម្រេចចិត្តសំខាន់។', mid: 'គួរពិនិត្យព័ត៌មានលម្អិតឱ្យច្បាស់មុននឹងសម្រេចចិត្ត។', bad: 'ងាយមានការភាន់ច្រឡំ ឬសម្ពាធ។ គួរពន្យារពេលបើអាចធ្វើបាន។' },
+                        purchase: { good: 'លំហូរទ្រព្យល្អសម្រាប់ការទិញរបស់មានតម្លៃ ឬការវិនិយោគ។', mid: 'គួរប្រៀបធៀបតម្លៃ និងជៀសវាងការទិញតាមអារម្មណ៍។', bad: 'ងាយចំណាយលើស ឬមានការចំណាយលាក់កំបាំង។ គួរផ្អាកការទិញធំ។' }
+                    },
+                    hoursHeading: 'ម៉ោងល្អប្រចាំថ្ងៃ', hoursSub: 'ម៉ោងបុរាណទាំង ១២ • កាលវិភាគ ២៤ ម៉ោង',
+                    legLucky: 'ល្អ', legAvoid: 'ជៀសវាង', bestLbl: 'ម៉ោងល្អបំផុត',
+                    statusLucky: 'ល្អ', statusNeutral: 'ធម្មតា', statusAvoid: 'ជៀសវាង', nowTag: 'ឥឡូវ',
+                    hourLuckyDesc: 'ម៉ោងមានលាភ៖ ល្អសម្រាប់កិច្ចប្រជុំ និងការសម្រេចចិត្ត។',
+                    hourNeutralDesc: 'ម៉ោងធម្មតា៖ សមស្របសម្រាប់ការងារប្រចាំថ្ងៃ។',
+                    hourAvoidDesc: 'ម៉ោងឆុង៖ គួរផ្អាកការសម្រេចចិត្តធំ និងរក្សាភាពស្ងប់ស្ងាត់។',
+                    calSectionLabel: 'ប្រតិទិនថ្ងៃល្អប្រចាំខែ',
+                    calLegBest: 'ល្អបំផុត', calLegGood: 'ល្អ', calLegAvoid: 'ជៀសវាង',
+                    calGoalAll: 'ទាំងអស់', calGoalMeeting: 'ប្រជុំ', calGoalDecision: 'សម្រេចចិត្ត', calGoalPurchase: 'ទិញទ្រព្យ',
+                    calAdviceGood: 'ថ្ងៃល្អខ្លាំងសម្រាប់កិច្ចការនេះ។ អាចដំណើរការដោយទំនុកចិត្ត។',
+                    calAdviceMid: 'ថ្ងៃតុល្យភាព។ គួរពិនិត្យលម្អិតឱ្យបានច្បាស់។',
+                    calAdviceBad: 'មានថាមពលឆុង។ គួរពន្យារកិច្ចការធំៗបើអាច។',
+                    pillarsHeading: 'សសរទាំងបួន (ប៉ាជឺ)', pillarsSub: 'តារាងកំណើត និងតុល្យភាពធាតុទាំងប្រាំ',
+                    pillarNames: ['ម៉ោង', 'ថ្ងៃ (ខ្លួន)', 'ខែ', 'ឆ្នាំ'], dmLbl: 'ម្ចាស់ថ្ងៃ (ធាតុខ្លួនឯង)',
+                    elHeading: 'តុល្យភាពធាតុទាំងប្រាំ', strong: 'ខ្លាំង', low: 'ខ្សោយ',
+                    lifeInsightsLabel: 'ការយល់ដឹងអំពីជីវិត BaZi',
+                    insightSelfTitle: 'ខ្លួនឯង (ម្ចាស់ថ្ងៃ)', insightFamilyTitle: 'គ្រួសារ / គូស្វាមីភរិយា',
+                    insightChildrenTitle: 'កូន និងអនាគត', insightWorkTitle: 'ចៅហ្វាយនាយ / មិត្តរួមការងារ',
+                    insightTipPrefix: 'គន្លឹះ៖ ',
+                    branchStyles: {
+                        Water: 'ចេះសម្របខ្លួន និងយល់ចិត្តក្នុងទំនាក់ទំនង ឱ្យតម្លៃលើទំនុកចិត្តជ្រាលជ្រៅ។',
+                        Earth: 'នឹងនរ ស្មោះត្រង់ និងការពារគ្រួសារ បង្កើតផ្ទះសម្បែងដ៏កក់ក្តៅ។',
+                        Wood: 'ចង់រីកចម្រើន និងលើកទឹកចិត្តគ្នា រីករាយពេលមានគោលដៅរួម។',
+                        Fire: 'កក់ក្តៅ រាក់ទាក់ និងបង្ហាញក្តីស្រឡាញ់ នាំភាពរីករាយដល់គ្រួសារ។',
+                        Metal: 'មានគោលការណ៍ និងច្បាស់លាស់ ឱ្យតម្លៃលើភាពស្មោះត្រង់ និងការគោរព។'
+                    },
+                    solarNote: '<strong>ចំណាំរដូវកាលព្រះអាទិត្យ៖</strong> ការគណនាដោយប្រហែល ដោយឆ្នាំថ្មីចាប់ផ្តើមនៅថ្ងៃទី ៤ កុម្ភៈ (លីឈុន)។ បើក "ម៉ោងព្រះអាទិត្យពិត" ក្នុងការកំណត់ ដើម្បីកែសម្រួលម៉ោងកំណើតតាមទីតាំង។',
+                    settingsHeading: 'ការកំណត់', settingsSub: 'រក្សាទុកដោយសុវត្ថិភាពលើឧបករណ៍នេះ',
+                    langLbl: 'Language / ភាសា',
+                    tstHeading: 'ម៉ោងព្រះអាទិត្យពិត (True Solar Time)', tstSub: 'កែសម្រួលម៉ោងកំណើតតាមរយៈបណ្តោយ', tstEnableLbl: 'បើក',
+                    tstCityLbl: 'ទីក្រុង', tstPP: 'ភ្នំពេញ (104.92°E, UTC+7)', tstCustom: 'ទីក្រុងផ្សេង',
+                    tstLonLbl: 'រយៈបណ្តោយ (°E)', tstUtcLbl: 'ម៉ោងតំបន់ UTC', tstOffsetLbl: 'គម្លាតម៉ោងព្រះអាទិត្យ',
+                    meHeading: 'ប្រវត្តិរូបរបស់ខ្ញុំ (ចម្បង)', nameLbl: 'ឈ្មោះបង្ហាញ (ស្រេចចិត្ត)',
+                    dobLbl: 'ថ្ងៃខែឆ្នាំកំណើត', hourLbl: 'ម៉ោងកំណើត (ម៉ោងបុរាណទាំង ១២)',
+                    genderLbl: 'ភេទ', male: 'ប្រុស', female: 'ស្រី',
+                    saveBtn: 'រក្សាទុកប្រវត្តិរូប', resetBtn: 'កំណត់ប្រវត្តិរូបឡើងវិញ', lockAppBtn: 'ចាក់សោ / ប្តូរលេខកូដ',
+                    spouseHeading: 'ប្រវត្តិរូបគូស្នេហ៍', spouseSub: 'សម្រាប់ភាពចុះសម្រុង និងការប្តូរតារាង', spouseEnableLbl: 'បង្ហាញ',
+                    spouseDobLbl: 'ថ្ងៃខែឆ្នាំកំណើតគូស្នេហ៍', spouseHourLbl: 'ម៉ោងកំណើតគូស្នេហ៍', spouseGenderLbl: 'ភេទគូស្នេហ៍', spouseSaveBtn: 'រក្សាទុកប្រវត្តិរូបគូស្នេហ៍',
+                    childHeading: 'ប្រវត្តិរូបកូន', childSub: 'តាមដានសំណាង និងម៉ោងសិក្សារបស់កូន',
+                    childDobLbl: 'ថ្ងៃខែឆ្នាំកំណើតកូន', childHourLbl: 'ម៉ោងកំណើតកូន', childGenderLbl: 'ភេទកូន', childSaveBtn: 'រក្សាទុកប្រវត្តិរូបកូន',
+                    installTitle: 'ដាក់លើអេក្រង់ដើម (Android & iOS)',
+                    install1: '1. <strong>Android (Chrome):</strong> ចុច <strong>⋮</strong> → <strong>"Add to Home screen"</strong>។',
+                    install2: '2. <strong>iPhone (Safari):</strong> ចុច <strong>Share</strong> → <strong>"Add to Home Screen"</strong>។',
+                    install3: '3. បើកពីអេក្រង់ដើមដើម្បីប្រើពេញអេក្រង់។',
+                    versionLbl: 'ជំនាន់កម្មវិធី', versionBadge: 'ជំនាន់ 3.0',
+                    devHeading: 'ព័ត៌មានអ្នកអភិវឌ្ឍន៍', devNameLbl: 'អ្នកអភិវឌ្ឍន៍', devTelLbl: 'ទូរស័ព្ទ', devEmailLbl: 'អ៊ីមែល',
+                    lockTitle: 'ត្រូវការលេខកូដជាវ', lockSub: 'សូមបញ្ចូលលេខកូដជាវដែលបានអនុញ្ញាត ដើម្បីបើកកម្មវិធី។',
+                    lockKeyLbl: 'លេខកូដជាវ (Subscription Key)', lockBtn: 'បើកកម្មវិធី', lockContactTitle: 'ស្នើសុំលេខកូដពីអ្នកអភិវឌ្ឍន៍',
+                    lockInvalid: 'លេខកូដមិនត្រឹមត្រូវ។ សូមទាក់ទង Senghor Pung។',
+                    setupTitle: 'កំណត់ប្រវត្តិរូបកំណើតរបស់អ្នក', setupSub: 'សូមបញ្ចូលថ្ងៃខែឆ្នាំ និងម៉ោងកំណើតរបស់អ្នក ដើម្បីទទួលបានការទស្សន៍ទាយផ្ទាល់ខ្លួន។',
+                    dobHint: 'ជ្រើសរើសកាលបរិច្ឆេទ ឬវាយ ឆ្នាំ-ខែ-ថ្ងៃ (ឧ. 1986-03-08)',
+                    setupBtn: 'រក្សាទុក និងមើលជោគជតារបស់ខ្ញុំ',
+                    toastSaved: 'បានរក្សាទុក និងគណនាឡើងវិញ', toastSpouseSaved: 'បានរក្សាទុកប្រវត្តិរូបគូស្នេហ៍', toastChildSaved: 'បានរក្សាទុកប្រវត្តិរូបកូន',
+                    toastReset: 'បានសម្អាតប្រវត្តិរូប។ សូមបញ្ចូលថ្ងៃកំណើត។', toastLang: 'បានប្តូរទៅភាសាខ្មែរ',
+                    toastInvalid: 'សូមជ្រើសរើសកាលបរិច្ឆេទត្រឹមត្រូវ', toastLocked: 'បានចាក់សោកម្មវិធី។',
+                    toastUnlocked: 'សូមស្វាគមន៍! លេខកូដត្រឹមត្រូវ។',
+                    toastSwitched: function (n) { return 'កំពុងមើល៖ ' + n; },
+                    elNames: { Wood: 'ឈើ', Fire: 'ភ្លើង', Earth: 'ដី', Metal: 'ដែក', Water: 'ទឹក' },
+                    polNames: { Yang: 'យ៉ាង', Yin: 'យីន' },
+                    colors: { Wood: 'បៃតង', Fire: 'ក្រហម', Earth: 'មាស', Metal: 'ប្រាក់', Water: 'ខៀវ' },
+                    dirs: { Wood: 'កើត', Fire: 'ត្បូង', Earth: 'កណ្តាល', Metal: 'លិច', Water: 'ជើង' },
+                    relNames: { Companion: 'មិត្តភក្តិ', Resource: 'ជំនួយ', Output: 'ច្នៃប្រឌិត', Wealth: 'ទ្រព្យ', Influence: 'សម្ពាធ' },
+                    relDescs: {
+                        Companion: 'ថាមពលមិត្តភក្តិជួយជ្រោមជ្រែង — ល្អសម្រាប់កិច្ចសហការ។',
+                        Resource: 'ថាមពលជំនួយ — ល្អសម្រាប់ការរៀនសូត្រ និងការសម្រាក។',
+                        Output: 'ថាមពលបញ្ចេញសមត្ថភាព — ល្អសម្រាប់ការច្នៃប្រឌិត។',
+                        Wealth: 'ថាមពលទ្រព្យសម្បត្តិ — ល្អសម្រាប់ដំណើរការហិរញ្ញវត្ថុ។',
+                        Influence: 'ថាមពលសម្ពាធ — ត្រូវការភាពអត់ធ្មត់ និងវិន័យ។'
+                    },
+                    dayWord: 'ថ្ងៃ', clashNote: ' ថ្ងៃឆុង៖ គួររក្សាភាពស្ងប់ស្ងាត់ និងបត់បែន។', harmonyNote: ' ថ្ងៃត្រូវធាតុ៖ ដំណើរការរលូនល្អ។',
+                    careerGood: 'សន្ទុះការងារល្អសម្រាប់ការចរចា និងបញ្ចប់ភារកិច្ច។', careerWarn: 'គួរផ្តោតលើការងារប្រចាំថ្ងៃ និងពិនិត្យលម្អិតមុនសម្រេច។',
+                    relGood: 'ការប្រាស្រ័យទាក់ទងកក់ក្តៅ និងចុះសម្រុងល្អ។', relWarn: 'គួរស្តាប់ឱ្យបានច្បាស់ និងជៀសវាងការប្រញាប់ប្រញាល់។',
+                    energyGood: 'ស្មារតីភ្លឺថ្លា។ គួរធ្វើកិច្ចការសំខាន់ក្នុងម៉ោងល្អ។', energyWarn: 'គួរសម្រាកខ្លីៗ និងផឹកទឹកឱ្យបានគ្រប់គ្រាន់។',
+                    avoidClash: function (b) { return 'ជៀសវាងការប៉ះទង្គិចពាក្យសម្តី — ថ្ងៃនេះ (' + b + ') ឆុងនឹងសសរថ្ងៃរបស់អ្នក។'; },
+                    avoidArgs: 'ជៀសវាងការឈ្លោះប្រកែករឿងតូចតាច ជាពិសេសក្នុងម៉ោងឆុង។',
+                    avoidRisk: 'ជៀសវាងការវិនិយោគប្រថុយប្រថាន ឬចុះកិច្ចសន្យាប្រញាប់។',
+                    avoidLoad: function (el) { return 'ជៀសវាងការងារធាតុ' + el + ' ដែលមានសម្ពាធខ្លាំងនៅពេលល្ងាច។'; },
+                    dmProfiles: {
+                        Wood: { title: 'ការលូតលាស់ និងចក្ខុវិស័យ', desc: 'ចេះសម្របខ្លួន មានគោលការណ៍ និងអត់ធ្មត់ក្នុងការកសាងគម្រោងវែង។' },
+                        Fire: { title: 'ភាពកក់ក្តៅ និងភាពភ្លឺថ្លា', desc: 'រស់រវើក ពូកែលើកទឹកចិត្ត និងនាំដំណោះស្រាយល្អៗដល់អ្នកដទៃ។' },
+                        Earth: { title: 'ស្ថិរភាព និងទំនុកចិត្ត', desc: 'នឹងនរ គួរឱ្យទុកចិត្ត និងអត់ធ្មត់ បង្កើតមូលដ្ឋានរឹងមាំ។' },
+                        Metal: { title: 'ភាពច្បាស់លាស់ និងរឹងមាំ', desc: 'ម៉ឺងម៉ាត់ មានរបៀបរៀបរយ និងផ្តោតលើអ្វីដែលសំខាន់ពិតប្រាកដ។' },
+                        Water: { title: 'ប្រាជ្ញា និងភាពបត់បែន', desc: 'ឆ្លាតវៃ ចេះការទូត និងងាយស្រួលសម្របខ្លួនតាមការផ្លាស់ប្តូរ។' }
+                    }
+                }
+            };
+
+            function loadSavedLang() {
+                try {
+                    var l = window.localStorage.getItem(LANG_KEY);
+                    if (l === 'km' || l === 'en') return l;
+                } catch (e) {}
+                return 'en';
+            }
+
+            function saveLang(l) {
+                try { window.localStorage.setItem(LANG_KEY, l); } catch (e) {}
+            }
+
+            function isUnlocked() {
+                try {
+                    var k = window.localStorage.getItem(AUTH_KEY);
+                    return Boolean(k && VALID_KEYS.indexOf(k) !== -1);
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function loadProfile() {
+                try {
+                    var raw = window.localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        var p = JSON.parse(raw);
+                        if (p && typeof p === 'object' && typeof p.dob === 'string' && p.dob) {
+                            return {
+                                name: typeof p.name === 'string' ? p.name : '',
+                                dob: p.dob,
+                                hour: (typeof p.hour === 'number' && p.hour >= 0 && p.hour <= 11) ? p.hour : 5,
+                                gender: p.gender === 'female' ? 'female' : 'male',
+                                lang: (p.lang === 'km' || p.lang === 'en') ? p.lang : loadSavedLang(),
+                                spouseEnabled: typeof p.spouseEnabled === 'boolean' ? p.spouseEnabled : true,
+                                spouseName: typeof p.spouseName === 'string' ? p.spouseName : DEFAULT_SPOUSE.name,
+                                spouseDob: (typeof p.spouseDob === 'string' && p.spouseDob) ? p.spouseDob : DEFAULT_SPOUSE.dob,
+                                spouseHour: (typeof p.spouseHour === 'number' && p.spouseHour >= 0 && p.spouseHour <= 11) ? p.spouseHour : DEFAULT_SPOUSE.hour,
+                                spouseGender: p.spouseGender === 'male' ? 'male' : 'female',
+                                childName: typeof p.childName === 'string' ? p.childName : DEFAULT_CHILD.name,
+                                childDob: (typeof p.childDob === 'string' && p.childDob) ? p.childDob : DEFAULT_CHILD.dob,
+                                childHour: (typeof p.childHour === 'number' && p.childHour >= 0 && p.childHour <= 11) ? p.childHour : DEFAULT_CHILD.hour,
+                                childGender: p.childGender === 'male' ? 'male' : 'female',
+                                tstEnabled: Boolean(p.tstEnabled),
+                                tstCity: p.tstCity === 'custom' ? 'custom' : 'pp',
+                                tstLon: (typeof p.tstLon === 'number' && !isNaN(p.tstLon)) ? p.tstLon : 104.92,
+                                tstUtc: (typeof p.tstUtc === 'number' && !isNaN(p.tstUtc)) ? p.tstUtc : 7
+                            };
+                        }
+                    }
+                } catch (e) {}
+                return null;
+            }
+
+            function saveProfile(p) {
+                try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {}
+            }
+
+            var currentLang = loadSavedLang();
+            var profile = loadProfile();
+            if (profile) currentLang = profile.lang;
+            var activeMode = 'primary'; // 'primary' | 'spouse' | 'child'
+            var activeTab = 'today';
+            var latestSummaryText = '';
+
+            var nowInit = new Date();
+            var calYear = nowInit.getFullYear();
+            var calMonth = nowInit.getMonth();
+            var calGoal = 'all';
+            var calSelectedDay = nowInit.getDate();
+
+            function getTrueSolarOffsetMin() {
+                if (!profile || !profile.tstEnabled) return 0;
+                var lon = profile.tstCity === 'pp' ? 104.92 : (typeof profile.tstLon === 'number' ? profile.tstLon : 104.92);
+                var utc = profile.tstCity === 'pp' ? 7 : (typeof profile.tstUtc === 'number' ? profile.tstUtc : 7);
+                return Math.round((lon - utc * 15) * 4);
+            }
+
+            function adjustHourForTST(hourIdx) {
+                if (!profile || !profile.tstEnabled) return mod(parseInt(hourIdx, 10) || 0, 12);
+                var offsetMin = getTrueSolarOffsetMin();
+                var h = mod(parseInt(hourIdx, 10) || 0, 12);
+                // Use start-of-branch midpoint (+0 min or midpoint); for Phnom Penh (-20 min) we shift the double-hour safely
+                var centerHour = h === 0 ? 0 : h * 2;
+                var adjustedTotalMin = mod(centerHour * 60 + offsetMin, 1440);
+                var adjHour24 = adjustedTotalMin / 60;
+                if (adjHour24 >= 23 || adjHour24 < 1) return 0;
+                return Math.floor((adjHour24 + 1) / 2);
+            }
+
+            function getProfileDisplayName(mode, dict) {
+                if (!profile) return mode;
+                if (mode === 'spouse') return (profile.spouseName && profile.spouseName.trim()) ? profile.spouseName.trim() : dict.switchSpouse;
+                if (mode === 'child') return (profile.childName && profile.childName.trim()) ? profile.childName.trim() : dict.switchChild;
+                return (profile.name && profile.name.trim()) ? profile.name.trim() : dict.switchMe;
+            }
+
+            function getActivePerson() {
+                if (!profile) return null;
+                if (activeMode === 'spouse') {
+                    return {
+                        dob: profile.spouseDob || DEFAULT_SPOUSE.dob,
+                        hour: typeof profile.spouseHour === 'number' ? profile.spouseHour : DEFAULT_SPOUSE.hour,
+                        gender: profile.spouseGender || DEFAULT_SPOUSE.gender,
+                        mode: 'spouse'
+                    };
+                }
+                if (activeMode === 'child') {
+                    return {
+                        dob: profile.childDob || DEFAULT_CHILD.dob,
+                        hour: typeof profile.childHour === 'number' ? profile.childHour : DEFAULT_CHILD.hour,
+                        gender: profile.childGender || DEFAULT_CHILD.gender,
+                        mode: 'child'
+                    };
+                }
+                return {
+                    dob: profile.dob,
+                    hour: profile.hour,
+                    gender: profile.gender,
+                    mode: 'primary'
+                };
+            }
+
+            function mod(n, m) { return ((n % m) + m) % m; }
+
+            function getJulianDay(y, m, d) {
+                if (m <= 2) { y -= 1; m += 12; }
+                var A = Math.floor(y / 100);
+                var B = 2 - A + Math.floor(A / 4);
+                return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+            }
+
+            function calcFourPillars(dateStr, hourIdx, applyTst) {
+                var parts = (dateStr || '1986-03-08').split('-');
+                var y = parseInt(parts[0], 10) || 1986;
+                var m = parseInt(parts[1], 10) || 3;
+                var d = parseInt(parts[2], 10) || 8;
+                var solarYear = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+                var yS = mod(solarYear - 4, 10), yB = mod(solarYear - 4, 12);
+                var starts = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+                var solarMonth = d < starts[m - 1] ? (m === 1 ? 12 : m - 1) : m;
+                var mOrder = mod(solarMonth + 10, 12);
+                var mB = mod(mOrder + 2, 12), mS = mod(((yS % 5) * 2 + 2) + mOrder, 10);
+                var dayOff = Math.floor(getJulianDay(y, m, d) + 0.5) + 49;
+                var dS = mod(dayOff, 10), dB = mod(dayOff, 12);
+                var hI = applyTst ? adjustHourForTST(hourIdx) : mod(parseInt(hourIdx, 10) || 0, 12);
+                var hS = mod((dS % 5) * 2 + hI, 10);
+                return {
+                    year: { stemIdx: yS, branchIdx: yB, stem: STEMS[yS], branch: BRANCHES[yB] },
+                    month: { stemIdx: mS, branchIdx: mB, stem: STEMS[mS], branch: BRANCHES[mB] },
+                    day: { stemIdx: dS, branchIdx: dB, stem: STEMS[dS], branch: BRANCHES[dB] },
+                    hour: { stemIdx: hS, branchIdx: hI, stem: STEMS[hS], branch: BRANCHES[hI] }
+                };
+            }
+
+            function getRelation(dmEl, targetEl) {
+                var diff = mod(ELEMENTS.indexOf(targetEl) - ELEMENTS.indexOf(dmEl), 5);
+                if (diff === 0) return { key: 'Companion', score: 78 };
+                if (diff === 4) return { key: 'Resource', score: 90 };
+                if (diff === 1) return { key: 'Output', score: 82 };
+                if (diff === 2) return { key: 'Wealth', score: 86 };
+                return { key: 'Influence', score: 62 };
+            }
+
+            function isClash(b1, b2) { return Math.abs(b1 - b2) === 6; }
+            function isHarmony(b1, b2) {
+                var pairs = [[0, 1], [2, 11], [3, 10], [4, 9], [5, 8], [6, 7]];
+                for (var i = 0; i < pairs.length; i++) {
+                    if ((pairs[i][0] === b1 && pairs[i][1] === b2) || (pairs[i][1] === b1 && pairs[i][0] === b2)) return true;
+                }
+                return false;
+            }
+
+            function getKhmerLunarInfo(dateObj, lang) {
+                var synodic = 29.53058867;
+                var ref = new Date(Date.UTC(2026, 11, 9, 0, 52, 0));
+                var age = mod((dateObj.getTime() - ref.getTime()) / 86400000, synodic);
+                var lunarDay = Math.min(30, Math.floor(age) + 1);
+                var isWaxing = lunarDay <= 15;
+                var dayInPhase = isWaxing ? lunarDay : lunarDay - 15;
+                var isUposatha = (dayInPhase === 8 || dayInPhase === 15);
+                var mName = I18N[lang].lunarMonths[mod(dateObj.getMonth(), 12)];
+                var beYear = (dateObj.getMonth() >= 4) ? (dateObj.getFullYear() + 544) : (dateObj.getFullYear() + 543);
+                var phase = isWaxing ? I18N[lang].lunarWaxing : I18N[lang].lunarWaning;
+                return {
+                    text: lang === 'km' ? 'ថ្ងៃ ' + dayInPhase + ' ' + phase + ' ខែ' + mName : 'Day ' + dayInPhase + ' ' + phase + ' • ' + mName,
+                    beTxt: lang === 'km' ? 'ព.ស. ' + beYear : 'BE ' + beYear,
+                    isUposatha: isUposatha
+                };
+            }
+
+            var toastTimer = null;
+            function showToast(msg) {
+                var el = document.getElementById('ui-toast');
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.add('show');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+            }
+
+            function copyTextToClipboard(text) {
+                try {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.top = '-9999px';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.focus();
+                    ta.select();
+                    var ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    return ok;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function switchTab(tabId) {
+                if (TAB_ORDER.indexOf(tabId) === -1) return;
+                activeTab = tabId;
+                var panes = document.querySelectorAll('.tab-pane');
+                for (var i = 0; i < panes.length; i++) panes[i].classList.toggle('active', panes[i].id === 'tab-' + tabId);
+                var btns = document.querySelectorAll('.nav-btn');
+                for (var j = 0; j < btns.length; j++) btns[j].classList.toggle('active', btns[j].getAttribute('data-tab') === tabId);
+                window.scrollTo(0, 0);
+            }
+
+            function setTxt(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+            function setHtml(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
+
+            function isValidDobString(str) {
+                if (typeof str !== 'string') return false;
+                var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str.trim());
+                if (!m) return false;
+                var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+                if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+                var dt = new Date(Date.UTC(y, mo - 1, d));
+                return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === d;
+            }
+
+            function bindDobPair(dateId, textId, onCommit) {
+                var dateEl = document.getElementById(dateId);
+                var textEl = document.getElementById(textId);
+                if (!dateEl || !textEl) return;
+                dateEl.addEventListener('change', function () {
+                    if (isValidDobString(dateEl.value)) {
+                        textEl.value = dateEl.value;
+                        if (typeof onCommit === 'function') onCommit(dateEl.value);
+                    }
+                });
+                dateEl.addEventListener('input', function () {
+                    if (isValidDobString(dateEl.value)) textEl.value = dateEl.value;
+                });
+                textEl.addEventListener('input', function () {
+                    var val = textEl.value.trim();
+                    if (isValidDobString(val)) {
+                        dateEl.value = val;
+                        if (typeof onCommit === 'function') onCommit(val);
+                    }
+                });
+                textEl.addEventListener('blur', function () {
+                    var val = textEl.value.trim();
+                    if (isValidDobString(val)) {
+                        dateEl.value = val; textEl.value = val;
+                        if (typeof onCommit === 'function') onCommit(val);
+                    } else if (!val) {
+                        dateEl.value = '';
+                    }
+                });
+            }
+
+            function setDobPairValues(dateId, textId, val) {
+                var dateEl = document.getElementById(dateId);
+                var textEl = document.getElementById(textId);
+                var clean = (val && isValidDobString(val)) ? val : (val || '');
+                if (dateEl) dateEl.value = isValidDobString(clean) ? clean : '';
+                if (textEl) textEl.value = clean;
+            }
+
+            function readDobPairValue(dateId, textId) {
+                var dateEl = document.getElementById(dateId);
+                var textEl = document.getElementById(textId);
+                var tVal = textEl ? textEl.value.trim() : '';
+                var dVal = dateEl ? dateEl.value.trim() : '';
+                if (isValidDobString(tVal)) return tVal;
+                if (isValidDobString(dVal)) return dVal;
+                return '';
+            }
+
+            function populateHourOptions(lang) {
+                var html = '';
+                for (var i = 0; i < BRANCHES.length; i++) {
+                    var b = BRANCHES[i];
+                    var label = lang === 'km' ? b.en + ' ' + b.cn + ' (' + b.km + ' • ' + b.time + ')' : b.en + ' / ' + b.animal + ' ' + b.cn + ' (' + b.time + ')';
+                    html += '<option value="' + i + '">' + label + '</option>';
+                }
+                var sel = document.getElementById('input-hour');
+                if (sel) { sel.innerHTML = html; sel.value = String(profile ? profile.hour : 5); }
+                var sSel = document.getElementById('input-spouse-hour');
+                if (sSel) { sSel.innerHTML = html; sSel.value = String(profile ? profile.spouseHour : DEFAULT_SPOUSE.hour); }
+                var chSel = document.getElementById('input-child-hour');
+                if (chSel) { chSel.innerHTML = html; chSel.value = String(profile ? profile.childHour : DEFAULT_CHILD.hour); }
+                var cSel = document.getElementById('checker-hour');
+                if (cSel) { var prev = cSel.value; cSel.innerHTML = html; cSel.value = prev !== '' ? prev : '5'; }
+                var stSel = document.getElementById('setup-hour');
+                if (stSel) { var sPrev = stSel.value; stSel.innerHTML = html; stSel.value = sPrev !== '' ? sPrev : '5'; }
+            }
+
+            function syncSwitcherUI(dict) {
+                var pills = document.querySelectorAll('.switch-pill');
+                for (var i = 0; i < pills.length; i++) {
+                    pills[i].classList.toggle('active', pills[i].getAttribute('data-profile') === activeMode);
+                }
+                var meName = getProfileDisplayName('primary', dict);
+                var spName = getProfileDisplayName('spouse', dict);
+                var chName = getProfileDisplayName('child', dict);
+                var meLabels = document.querySelectorAll('.lbl-switch-me');
+                for (var m = 0; m < meLabels.length; m++) meLabels[m].textContent = meName;
+                var spLabels = document.querySelectorAll('.lbl-switch-spouse');
+                for (var s = 0; s < spLabels.length; s++) spLabels[s].textContent = spName;
+                var chLabels = document.querySelectorAll('.lbl-switch-child');
+                for (var c = 0; c < chLabels.length; c++) chLabels[c].textContent = chName;
+            }
+
+            function syncOverlaysText() {
+                var lang = currentLang === 'km' ? 'km' : 'en';
+                var dict = I18N[lang];
+                document.documentElement.lang = lang;
+                document.body.classList.toggle('lang-km', lang === 'km');
+                populateHourOptions(lang);
+
+                setTxt('lock-title', dict.lockTitle); setTxt('lock-sub', dict.lockSub);
+                setTxt('lock-key-lbl', dict.lockKeyLbl); setTxt('btn-unlock', dict.lockBtn);
+                setTxt('lock-contact-title', dict.lockContactTitle);
+                setTxt('lock-dev-name-lbl', dict.devNameLbl); setTxt('lock-dev-tel-lbl', dict.devTelLbl); setTxt('lock-dev-email-lbl', dict.devEmailLbl);
+                document.getElementById('lock-lang-en').classList.toggle('active', lang === 'en');
+                document.getElementById('lock-lang-km').classList.toggle('active', lang === 'km');
+
+                setTxt('setup-title', dict.setupTitle); setTxt('setup-sub', dict.setupSub);
+                setTxt('setup-dob-lbl', dict.dobLbl); setTxt('setup-dob-hint', dict.dobHint);
+                setTxt('setup-hour-lbl', dict.hourLbl);
+                setTxt('setup-gender-lbl', dict.genderLbl); setTxt('setup-opt-male', dict.male); setTxt('setup-opt-female', dict.female);
+                setTxt('btn-setup-save', dict.setupBtn);
+                document.getElementById('setup-lang-en').classList.toggle('active', lang === 'en');
+                document.getElementById('setup-lang-km').classList.toggle('active', lang === 'km');
+            }
+
+            function updateGate() {
+                var lockEl = document.getElementById('lock-screen');
+                var setupEl = document.getElementById('setup-screen');
+                var appWrap = document.getElementById('app-wrap');
+                syncOverlaysText();
+
+                if (!isUnlocked()) {
+                    lockEl.classList.add('active'); setupEl.classList.remove('active'); appWrap.style.display = 'none';
+                    return;
+                }
+                if (!profile || !profile.dob) {
+                    lockEl.classList.remove('active'); setupEl.classList.add('active'); appWrap.style.display = 'none';
+                    setDobPairValues('setup-dob', 'setup-dob-text', '');
+                    return;
+                }
+                lockEl.classList.remove('active'); setupEl.classList.remove('active'); appWrap.style.display = 'flex';
+                render();
+            }
+
+            function updateChecker() {
+                var person = getActivePerson();
+                if (!person) return;
+                var lang = currentLang === 'km' ? 'km' : 'en';
+                var dict = I18N[lang];
+                var pEl = document.getElementById('checker-purpose');
+                var dEl = document.getElementById('checker-date');
+                var hEl = document.getElementById('checker-hour');
+                if (!pEl || !dEl || !hEl) return;
+
+                var purpose = pEl.value || 'meeting';
+                var dateVal = dEl.value;
+                if (!dateVal) {
+                    var n = new Date();
+                    dateVal = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+                    dEl.value = dateVal;
+                }
+                var hVal = parseInt(hEl.value, 10);
+                if (isNaN(hVal)) hVal = 5;
+
+                var userChart = calcFourPillars(person.dob, person.hour, true);
+                var targetChart = calcFourPillars(dateVal, hVal, false);
+                var rel = getRelation(userChart.day.stem.el, targetChart.hour.stem.el);
+                var clashDay = isClash(userChart.day.branchIdx, targetChart.day.branchIdx);
+                var clashHour = isClash(userChart.day.branchIdx, hVal);
+                var harmHour = isHarmony(userChart.day.branchIdx, hVal);
+                var score = Math.max(30, Math.min(98, rel.score + (harmHour ? 10 : 0) - (clashHour ? 22 : 0) - (clashDay ? 12 : 0)));
+
+                var badgeEl = document.getElementById('ui-checker-badge');
+                var msgEl = document.getElementById('ui-checker-msg');
+                var msgs = dict.checkerMsgs[purpose] || dict.checkerMsgs.meeting;
+                if (score >= 80 && !clashHour) {
+                    badgeEl.textContent = dict.verdictFavorable + ' (' + score + '%)'; badgeEl.className = 'pill-badge badge-lucky'; msgEl.textContent = msgs.good;
+                } else if (score >= 60 && !clashHour) {
+                    badgeEl.textContent = dict.verdictNeutral + ' (' + score + '%)'; badgeEl.className = 'pill-badge badge-balanced'; msgEl.textContent = msgs.mid;
+                } else {
+                    badgeEl.textContent = dict.verdictCaution + ' (' + score + '%)'; badgeEl.className = 'pill-badge badge-avoid'; msgEl.textContent = msgs.bad;
+                }
+                var tS = targetChart.hour.stem, tB = targetChart.hour.branch;
+                setTxt('ui-checker-pillar', tS.cn + tB.cn + ' • ' + (lang === 'km' ? tB.km : tB.en) + ' (' + tB.time + ')');
+            }
+
+            function calcDayGoalScore(userChart, dateStr, goal) {
+                var dayP = calcFourPillars(dateStr, 0, false).day;
+                var rel = getRelation(userChart.day.stem.el, dayP.stem.el);
+                var cl = isClash(userChart.day.branchIdx, dayP.branchIdx);
+                var hm = isHarmony(userChart.day.branchIdx, dayP.branchIdx);
+                var bonus = 0;
+                if (goal === 'meeting' && (rel.key === 'Companion' || rel.key === 'Output')) bonus = 6;
+                if (goal === 'decision' && (rel.key === 'Resource' || rel.key === 'Influence')) bonus = 5;
+                if (goal === 'purchase' && rel.key === 'Wealth') bonus = 8;
+                var sc = Math.max(32, Math.min(98, rel.score + bonus + (hm ? 9 : 0) - (cl ? 19 : 0)));
+                return { dayP: dayP, score: sc, clash: cl, harmony: hm };
+            }
+
+            function renderMonthlyCalendar() {
+                var person = getActivePerson();
+                if (!person) return;
+                var lang = currentLang === 'km' ? 'km' : 'en';
+                var dict = I18N[lang];
+                var userChart = calcFourPillars(person.dob, person.hour, true);
+
+                var mDate = new Date(calYear, calMonth, 1);
+                var mTitle = (calYear + '-' + String(calMonth + 1).padStart(2, '0'));
+                try { mTitle = mDate.toLocaleDateString(lang === 'km' ? 'km-KH' : 'en-US', { month: 'long', year: 'numeric' }); } catch (e) {}
+                setTxt('ui-cal-month-title', mTitle);
+                setTxt('ui-cal-section-label', dict.calSectionLabel);
+                setTxt('ui-cal-leg-best', dict.calLegBest); setTxt('ui-cal-leg-good', dict.calLegGood); setTxt('ui-cal-leg-avoid', dict.calLegAvoid);
+                setTxt('cal-goal-all', dict.calGoalAll); setTxt('cal-goal-meeting', dict.calGoalMeeting);
+                setTxt('cal-goal-decision', dict.calGoalDecision); setTxt('cal-goal-purchase', dict.calGoalPurchase);
+
+                var gBtns = document.querySelectorAll('.cal-goal-pill');
+                for (var g = 0; g < gBtns.length; g++) gBtns[g].classList.toggle('active', gBtns[g].getAttribute('data-goal') === calGoal);
+
+                setHtml('ui-cal-weekdays', dict.calWeekdays.map(function (w) { return '<div>' + w + '</div>'; }).join(''));
+
+                var firstDowMon = (mDate.getDay() + 6) % 7;
+                var daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+                if (calSelectedDay > daysInMonth) calSelectedDay = daysInMonth;
+
+                var now = new Date();
+                var isCurMonth = (now.getFullYear() === calYear && now.getMonth() === calMonth);
+                var html = '';
+                for (var e = 0; e < firstDowMon; e++) html += '<div class="cal-cell is-empty"></div>';
+
+                var selectedInfo = null;
+                for (var d = 1; d <= daysInMonth; d++) {
+                    var dStr = calYear + '-' + String(calMonth + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+                    var info = calcDayGoalScore(userChart, dStr, calGoal);
+                    var cls = info.score >= 78 ? 'is-gold' : (info.score >= 60 ? 'is-blue' : 'is-red');
+                    if (isCurMonth && d === now.getDate()) cls += ' is-today';
+                    if (d === calSelectedDay) { cls += ' is-selected'; selectedInfo = { d: d, dStr: dStr, info: info }; }
+                    html += '<button type="button" class="cal-cell ' + cls + '" data-cal-day="' + d + '"><span class="cal-day-num">' + d + '</span><span class="cal-day-sc">' + info.score + '</span></button>';
+                }
+                setHtml('ui-calendar-grid', html);
+
+                var cells = document.querySelectorAll('.cal-cell[data-cal-day]');
+                for (var c = 0; c < cells.length; c++) {
+                    cells[c].addEventListener('click', function () {
+                        calSelectedDay = parseInt(this.getAttribute('data-cal-day'), 10);
+                        renderMonthlyCalendar();
+                    });
+                }
+
+                if (selectedInfo) {
+                    var si = selectedInfo.info;
+                    setTxt('ui-cal-detail-date', selectedInfo.dStr);
+                    setTxt('ui-cal-detail-pillar', si.dayP.stem.cn + si.dayP.branch.cn + ' • ' + (lang === 'km' ? dict.elNames[si.dayP.stem.el] + ' / ' + si.dayP.branch.km : si.dayP.stem.en + ' ' + si.dayP.branch.en));
+                    var bEl = document.getElementById('ui-cal-detail-badge');
+                    if (si.score >= 78) { bEl.textContent = dict.calLegBest + ' (' + si.score + '%)'; bEl.className = 'pill-badge badge-balanced'; setTxt('ui-cal-detail-advice', dict.calAdviceGood); }
+                    else if (si.score >= 60) { bEl.textContent = dict.calLegGood + ' (' + si.score + '%)'; bEl.className = 'pill-badge badge-cyan'; setTxt('ui-cal-detail-advice', dict.calAdviceMid); }
+                    else { bEl.textContent = dict.calLegAvoid + ' (' + si.score + '%)'; bEl.className = 'pill-badge badge-avoid'; setTxt('ui-cal-detail-advice', dict.calAdviceBad); }
+                }
+            }
+
+            function render() {
+                var person = getActivePerson();
+                if (!person) return;
+                var lang = currentLang === 'km' ? 'km' : 'en';
+                var dict = I18N[lang];
+                document.documentElement.lang = lang;
+                document.body.classList.toggle('lang-km', lang === 'km');
+                syncSwitcherUI(dict);
+
+                setTxt('ui-app-title', dict.appTitle); setTxt('ui-app-sub', dict.appSub);
+                setTxt('ui-nav-today', dict.navToday); setTxt('ui-nav-hours', dict.navHours);
+                setTxt('ui-nav-pillars', dict.navPillars); setTxt('ui-nav-settings', dict.navSettings);
+                setTxt('ui-today-heading', dict.todayHeading); setTxt('ui-day-pillar-label', dict.dayPillarLabel);
+                setTxt('ui-luck-pct-label', dict.luckPct); setTxt('ui-meta-color-lbl', dict.metaColor);
+                setTxt('ui-meta-dir-lbl', dict.metaDir); setTxt('ui-meta-num-lbl', dict.metaNum);
+                setTxt('ui-copy-summary-lbl', dict.copySummaryBtn);
+                setTxt('ui-forecast-label', dict.forecastLabel); setTxt('ui-outlook-label', dict.outlookLabel);
+                setTxt('ui-career-title', dict.careerTitle); setTxt('ui-rel-title', dict.relTitle); setTxt('ui-energy-title', dict.energyTitle);
+                setTxt('ui-health-section-label', dict.healthSectionLabel); setTxt('ui-health-title', dict.healthTitle);
+                setTxt('ui-health-focus-lbl', dict.healthFocusLbl); setTxt('ui-tip-hydration-lbl', dict.tipHydrationLbl);
+                setTxt('ui-tip-exercise-lbl', dict.tipExerciseLbl); setTxt('ui-tip-rest-lbl', dict.tipRestLbl); setTxt('ui-tip-nutrition-lbl', dict.tipNutritionLbl);
+                setTxt('ui-workout-section-title', dict.workoutSectionTitle); setTxt('ui-workout-lbl', dict.workoutLbl); setTxt('ui-recovery-lbl', dict.recoveryLbl);
+                setTxt('ui-outfit-heading', dict.outfitHeading);
+                setTxt('ui-swatch-primary-role', dict.swatchPrimaryRole); setTxt('ui-swatch-accent-role', dict.swatchAccentRole); setTxt('ui-swatch-avoid-role', dict.swatchAvoidRole);
+                setTxt('ui-swatch-primary-item', dict.swatchPrimaryItem); setTxt('ui-swatch-accent-item', dict.swatchAccentItem); setTxt('ui-swatch-avoid-item', dict.swatchAvoidItem);
+                setTxt('ui-harmony-heading', dict.harmonyHeading); setTxt('ui-avoid-heading', dict.avoidHeading);
+                setTxt('ui-checker-heading', dict.checkerHeading); setTxt('ui-checker-sub', dict.checkerSub);
+                setTxt('ui-checker-purpose-lbl', dict.checkerPurposeLbl);
+                setTxt('opt-purpose-meeting', dict.purposeMeeting); setTxt('opt-purpose-decision', dict.purposeDecision); setTxt('opt-purpose-purchase', dict.purposePurchase);
+                setTxt('ui-checker-date-lbl', dict.checkerDateLbl); setTxt('ui-checker-hour-lbl', dict.checkerHourLbl); setTxt('btn-check-alignment', dict.checkerBtn);
+                setTxt('ui-hours-heading', dict.hoursHeading); setTxt('ui-hours-sub', dict.hoursSub);
+                setTxt('ui-leg-lucky', dict.legLucky); setTxt('ui-leg-avoid', dict.legAvoid);
+                setTxt('ui-best-lbl', dict.bestLbl); setTxt('ui-best-badge', dict.statusLucky);
+                setTxt('ui-pillars-heading', dict.pillarsHeading); setTxt('ui-pillars-sub', dict.pillarsSub);
+                setTxt('ui-lang-lbl', dict.langLbl);
+                setTxt('ui-tst-heading', dict.tstHeading); setTxt('ui-tst-sub', dict.tstSub); setTxt('ui-tst-enable-lbl', dict.tstEnableLbl);
+                setTxt('ui-tst-city-lbl', dict.tstCityLbl); setTxt('opt-tst-pp', dict.tstPP); setTxt('opt-tst-custom', dict.tstCustom);
+                setTxt('ui-tst-lon-lbl', dict.tstLonLbl); setTxt('ui-tst-utc-lbl', dict.tstUtcLbl); setTxt('ui-tst-offset-lbl', dict.tstOffsetLbl);
+                setTxt('ui-me-heading', dict.meHeading); setTxt('ui-name-lbl', dict.nameLbl);
+                setTxt('ui-dob-lbl', dict.dobLbl); setTxt('ui-dob-hint', dict.dobHint);
+                setTxt('ui-hour-lbl', dict.hourLbl); setTxt('ui-gender-lbl', dict.genderLbl); setTxt('opt-male', dict.male); setTxt('opt-female', dict.female);
+                setTxt('btn-save', dict.saveBtn); setTxt('btn-reset', dict.resetBtn); setTxt('btn-lock-app', dict.lockAppBtn);
+                setTxt('ui-spouse-heading', dict.spouseHeading); setTxt('ui-spouse-sub', dict.spouseSub); setTxt('ui-spouse-enable-lbl', dict.spouseEnableLbl);
+                setTxt('ui-spouse-name-lbl', dict.nameLbl); setTxt('ui-spouse-dob-lbl', dict.spouseDobLbl); setTxt('ui-spouse-dob-hint', dict.dobHint);
+                setTxt('ui-spouse-hour-lbl', dict.spouseHourLbl); setTxt('ui-spouse-gender-lbl', dict.spouseGenderLbl);
+                setTxt('opt-spouse-female', dict.female); setTxt('opt-spouse-male', dict.male); setTxt('btn-save-spouse', dict.spouseSaveBtn);
+                setTxt('ui-child-heading', dict.childHeading); setTxt('ui-child-sub', dict.childSub);
+                setTxt('ui-child-name-lbl', dict.nameLbl); setTxt('ui-child-dob-lbl', dict.childDobLbl); setTxt('ui-child-dob-hint', dict.dobHint);
+                setTxt('ui-child-hour-lbl', dict.childHourLbl); setTxt('ui-child-gender-lbl', dict.childGenderLbl);
+                setTxt('opt-child-female', dict.female); setTxt('opt-child-male', dict.male); setTxt('btn-save-child', dict.childSaveBtn);
+                setTxt('ui-install-title', dict.installTitle); setHtml('ui-install-1', dict.install1); setHtml('ui-install-2', dict.install2); setHtml('ui-install-3', dict.install3);
+                setTxt('ui-version-lbl', dict.versionLbl); setTxt('ui-version-badge', dict.versionBadge);
+                setTxt('ui-dev-heading', dict.devHeading); setTxt('ui-dev-name-lbl', dict.devNameLbl); setTxt('ui-dev-tel-lbl', dict.devTelLbl); setTxt('ui-dev-email-lbl', dict.devEmailLbl);
+
+                document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+                document.getElementById('btn-lang-km').classList.toggle('active', lang === 'km');
+                document.getElementById('input-tst-enabled').checked = Boolean(profile.tstEnabled);
+                document.getElementById('tst-options-wrap').style.display = profile.tstEnabled ? 'flex' : 'none';
+                document.getElementById('input-tst-city').value = profile.tstCity || 'pp';
+                document.getElementById('tst-custom-fields').style.display = (profile.tstCity === 'custom') ? 'grid' : 'none';
+                document.getElementById('input-tst-lon').value = profile.tstLon;
+                document.getElementById('input-tst-utc').value = profile.tstUtc;
+                var tstMin = getTrueSolarOffsetMin();
+                setTxt('ui-tst-offset-val', (tstMin > 0 ? '+' : '') + tstMin + ' min');
+                var pTstBadge = document.getElementById('ui-pillars-tst-badge');
+                if (pTstBadge) {
+                    pTstBadge.style.display = profile.tstEnabled ? 'inline-flex' : 'none';
+                    pTstBadge.textContent = 'TST ' + (tstMin > 0 ? '+' : '') + tstMin + 'm';
+                }
+
+                document.getElementById('input-name').value = profile.name || '';
+                setDobPairValues('input-dob', 'input-dob-text', profile.dob);
+                document.getElementById('input-gender').value = profile.gender;
+                document.getElementById('input-spouse-enabled').checked = Boolean(profile.spouseEnabled);
+                document.getElementById('input-spouse-name').value = profile.spouseName || '';
+                setDobPairValues('input-spouse-dob', 'input-spouse-dob-text', profile.spouseDob || DEFAULT_SPOUSE.dob);
+                document.getElementById('input-spouse-gender').value = profile.spouseGender || DEFAULT_SPOUSE.gender;
+                document.getElementById('input-child-name').value = profile.childName || '';
+                setDobPairValues('input-child-dob', 'input-child-dob-text', profile.childDob || DEFAULT_CHILD.dob);
+                document.getElementById('input-child-gender').value = profile.childGender || DEFAULT_CHILD.gender;
+                populateHourOptions(lang);
+
+                // Compute Active Profile Chart
+                var userChart = calcFourPillars(person.dob, person.hour, true);
+                var counts = { Wood: 0, Fire: 0, Earth: 0, Metal: 0, Water: 0 };
+                [userChart.hour, userChart.day, userChart.month, userChart.year].forEach(function (p) {
+                    counts[p.stem.el]++; counts[p.branch.el]++;
+                });
+                var maxEl = 'Wood', minEl = 'Wood';
+                ELEMENTS.forEach(function (el) {
+                    if (counts[el] > counts[maxEl]) maxEl = el;
+                    if (counts[el] < counts[minEl]) minEl = el;
+                });
+
+                var now = new Date();
+                var todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+                var todayDay = calcFourPillars(todayStr, 0, false).day;
+                var dm = userChart.day.stem;
+                var activeLabel = getProfileDisplayName(activeMode, dict);
+
+                setTxt('ui-dm-badge', activeLabel + ' • ' + dm.cn + ' ' + dict.elNames[dm.el]);
+                var dateText = todayStr;
+                try { dateText = now.toLocaleDateString(lang === 'km' ? 'km-KH' : 'en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) {}
+                setTxt('ui-today-date', dateText);
+                setTxt('ui-today-cn', todayDay.stem.cn + todayDay.branch.cn);
+                setTxt('ui-today-en', lang === 'km' ? dict.elNames[todayDay.stem.el] + ' • ' + todayDay.branch.km : todayDay.stem.en + ' ' + todayDay.branch.en);
+
+                var lunar = getKhmerLunarInfo(now, lang);
+                setTxt('ui-lunar-date', lunar.text); setTxt('ui-be-year', lunar.beTxt);
+                var upoBadge = document.getElementById('ui-uposatha-badge');
+                upoBadge.textContent = lunar.isUposatha ? dict.uposathaHoly : dict.uposathaRegular;
+                upoBadge.className = lunar.isUposatha ? 'pill-badge badge-balanced' : 'pill-badge badge-neutral';
+
+                var rel = getRelation(dm.el, todayDay.stem.el);
+                var clash = isClash(userChart.day.branchIdx, todayDay.branchIdx);
+                var harmony = isHarmony(userChart.day.branchIdx, todayDay.branchIdx);
+                var score = Math.max(35, Math.min(98, rel.score + (harmony ? 10 : 0) - (clash ? 18 : 0)));
+
+                var ring = document.getElementById('ui-luck-ring');
+                var circ = 2 * Math.PI * 46;
+                ring.style.stroke = score >= 82 ? '#34d399' : (score < 65 ? '#f87171' : '#e5b95c');
+                ring.style.strokeDashoffset = String(circ - (score / 100) * circ);
+                setTxt('ui-luck-score', String(score));
+                var luckBadge = document.getElementById('ui-luck-badge');
+                luckBadge.textContent = score >= 82 ? dict.ratingLucky : (score < 65 ? dict.ratingAvoid : dict.ratingBalanced);
+                luckBadge.className = score >= 82 ? 'pill-badge badge-lucky' : (score < 65 ? 'pill-badge badge-avoid' : 'pill-badge badge-balanced');
+                setTxt('ui-luck-title', dict.elNames[todayDay.stem.el] + ' ' + dict.dayWord + ' • ' + dict.relNames[rel.key]);
+                setTxt('ui-luck-desc', dict.relDescs[rel.key] + (clash ? dict.clashNote : (harmony ? dict.harmonyNote : '')));
+
+                var resEl = ELEMENTS[mod(ELEMENTS.indexOf(dm.el) + 4, 5)];
+                var avoidEl = ELEMENTS[mod(ELEMENTS.indexOf(dm.el) + 3, 5)];
+                document.getElementById('ui-lucky-color-dot').style.backgroundColor = EL_HEX[resEl];
+                setTxt('ui-lucky-color-val', dict.colors[resEl]); setTxt('ui-lucky-dir-val', dict.dirs[resEl]); setTxt('ui-lucky-num-val', EL_NUMS[resEl]);
+
+                // 7-Day Forecast
+                var fcHtml = '';
+                for (var dOff = 0; dOff < 7; dOff++) {
+                    var fDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + dOff);
+                    var fStr = fDate.getFullYear() + '-' + String(fDate.getMonth() + 1).padStart(2, '0') + '-' + String(fDate.getDate()).padStart(2, '0');
+                    var fDay = calcFourPillars(fStr, 0, false).day;
+                    var fRel = getRelation(dm.el, fDay.stem.el);
+                    var fScore = Math.max(35, Math.min(98, fRel.score + (isHarmony(userChart.day.branchIdx, fDay.branchIdx) ? 10 : 0) - (isClash(userChart.day.branchIdx, fDay.branchIdx) ? 18 : 0)));
+                    var fCls = fScore >= 78 ? 'fc-high' : (fScore >= 60 ? 'fc-mid' : 'fc-low');
+                    var fDateLbl = (fDate.getMonth() + 1) + '/' + fDate.getDate();
+                    try { fDateLbl = fDate.toLocaleDateString(lang === 'km' ? 'km-KH' : 'en-US', { month: 'short', day: 'numeric' }); } catch (e) {}
+                    fcHtml += '<div class="forecast-card' + (dOff === 0 ? ' is-today' : '') + '">'
+                        + '<span class="fc-day">' + (dOff === 0 ? dict.todayShort : dict.shortDays[fDate.getDay()]) + '</span>'
+                        + '<span class="fc-date">' + fDateLbl + '</span>'
+                        + '<span class="fc-pillar">' + fDay.stem.cn + fDay.branch.cn + '</span>'
+                        + '<span class="fc-dot" style="background:' + EL_HEX[fDay.stem.el] + ';"></span>'
+                        + '<span class="fc-score ' + fCls + '">' + fScore + '</span></div>';
+                }
+                setHtml('ui-forecast-strip', fcHtml);
+
+                // Daily Outlook
+                var cScore = Math.max(40, Math.min(99, score + (rel.key === 'Wealth' ? 6 : 0)));
+                var rScore = Math.max(40, Math.min(99, score + (harmony ? 6 : (clash ? -8 : 0))));
+                var eScore = Math.max(40, Math.min(99, score + (rel.key === 'Resource' ? 6 : 0)));
+                setTxt('ui-career-score', cScore + '%'); setTxt('ui-career-text', cScore >= 75 ? dict.careerGood : dict.careerWarn);
+                setTxt('ui-rel-score', rScore + '%'); setTxt('ui-rel-text', rScore >= 75 ? dict.relGood : dict.relWarn);
+                setTxt('ui-energy-score', eScore + '%'); setTxt('ui-energy-text', eScore >= 75 ? dict.energyGood : dict.energyWarn);
+
+                // Health & Wellness
+                var healthEl = (counts[minEl] === 0 || minEl === todayDay.stem.el) ? minEl : todayDay.stem.el;
+                var hTips = dict.healthTips[healthEl];
+                var hBadge = document.getElementById('ui-health-badge');
+                if (eScore >= 82 && !clash) { hBadge.textContent = dict.healthStatusOptimal; hBadge.className = 'pill-badge badge-lucky'; }
+                else if (eScore >= 65 && !clash) { hBadge.textContent = dict.healthStatusSteady; hBadge.className = 'pill-badge badge-balanced'; }
+                else { hBadge.textContent = dict.healthStatusCare; hBadge.className = 'pill-badge badge-avoid'; }
+                setTxt('ui-health-tailor', dict.tailorPill(dict.elNames[dm.el], dict.elNames[minEl]));
+                setTxt('ui-health-text', hTips.summary);
+                setTxt('ui-health-focus-val', dict.healthFocus[minEl] + ' / ' + dict.elNames[todayDay.stem.el]);
+                setTxt('ui-tip-hydration-val', hTips.hydration); setTxt('ui-tip-exercise-val', hTips.exercise);
+                setTxt('ui-tip-rest-val', hTips.rest); setTxt('ui-tip-nutrition-val', hTips.nutrition);
+
+                // Outfit Guide
+                setTxt('ui-outfit-el-tag', dict.elNames[resEl]);
+                document.getElementById('ui-swatch-primary').style.backgroundColor = EL_HEX[resEl]; setTxt('ui-swatch-primary-name', dict.colors[resEl]);
+                document.getElementById('ui-swatch-accent').style.backgroundColor = EL_HEX[dm.el]; setTxt('ui-swatch-accent-name', dict.colors[dm.el]);
+                document.getElementById('ui-swatch-avoid').style.backgroundColor = EL_HEX[avoidEl]; setTxt('ui-swatch-avoid-name', dict.colors[avoidEl]);
+                setTxt('ui-outfit-reason', dict.outfitReason(dict.colors[resEl], dict.colors[dm.el], dict.colors[avoidEl]));
+
+                // Couple Daily Harmony
+                var hCard = document.getElementById('ui-harmony-card');
+                if (profile.spouseEnabled) {
+                    hCard.style.display = 'block';
+                    var pChart = calcFourPillars(profile.dob, profile.hour, true);
+                    var spChart = calcFourPillars(profile.spouseDob || DEFAULT_SPOUSE.dob, profile.spouseHour, true);
+                    var pScore = getRelation(pChart.day.stem.el, todayDay.stem.el).score;
+                    var spScore = getRelation(spChart.day.stem.el, todayDay.stem.el).score;
+                    var spHarm = isHarmony(spChart.day.branchIdx, todayDay.branchIdx);
+                    var spClash = isClash(spChart.day.branchIdx, todayDay.branchIdx);
+                    var pairHarm = isHarmony(pChart.day.branchIdx, spChart.day.branchIdx);
+                    var harmScore = Math.max(40, Math.min(98, Math.round(((pScore + spScore + (spHarm ? 8 : 0) - (spClash ? 12 : 0)) / 2) + (pairHarm ? 6 : 0))));
+                    setTxt('ui-harmony-sub', getProfileDisplayName('primary', dict) + ' (' + pChart.day.stem.cn + ') + ' + getProfileDisplayName('spouse', dict) + ' (' + spChart.day.stem.cn + ')');
+                    setTxt('ui-harmony-score-txt', harmScore + '%');
+                    document.getElementById('ui-harmony-fill').style.width = harmScore + '%';
+                    var hb = document.getElementById('ui-harmony-badge');
+                    if (harmScore >= 82) { hb.textContent = dict.harmonyGreat; hb.className = 'pill-badge badge-lucky'; setTxt('ui-harmony-tip', dict.harmonyTipGreat); }
+                    else if (harmScore >= 66) { hb.textContent = dict.harmonyBalanced; hb.className = 'pill-badge badge-balanced'; setTxt('ui-harmony-tip', dict.harmonyTipBalanced); }
+                    else { hb.textContent = dict.harmonyMindful; hb.className = 'pill-badge badge-avoid'; setTxt('ui-harmony-tip', dict.harmonyTipMindful); }
+                } else {
+                    hCard.style.display = 'none';
+                }
+
+                // Things to Avoid Today
+                var yearClash = isClash(userChart.year.branchIdx, todayDay.branchIdx);
+                var avoids = [
+                    clash ? dict.avoidClash(lang === 'km' ? todayDay.branch.km : todayDay.branch.en) : (yearClash ? dict.avoidYearClash(lang === 'km' ? todayDay.branch.km : todayDay.branch.en) : dict.avoidByRel[rel.key]),
+                    dict.avoidByRel[rel.key] === dict.avoidRisk ? dict.avoidArgs : (clash ? dict.avoidByRel[rel.key] : dict.avoidLoad(dict.elNames[avoidEl])),
+                    dict.avoidLoad(dict.elNames[maxEl])
+                ];
+                setHtml('ui-avoid-list', avoids.map(function (t) { return '<li><span class="avoid-bullet"></span><span>' + t + '</span></li>'; }).join(''));
+
+                // Lucky Hours
+                var startHS = (todayDay.stemIdx % 5) * 2;
+                var curH = now.getHours();
+                var bestWindow = '', luckyWindows = [], workoutBr = null, recoveryBr = null, hoursHtml = '';
+                for (var h = 0; h < BRANCHES.length; h++) {
+                    var b = BRANCHES[h], st = STEMS[mod(startHS + h, 10)];
+                    var hRel = getRelation(dm.el, st.el);
+                    var hCl = isClash(userChart.day.branchIdx, h);
+                    var hHm = isHarmony(userChart.day.branchIdx, h);
+                    var sTxt = dict.statusNeutral, sCls = 'pill-badge badge-neutral', cCls = 'hour-card', dTxt = dict.hourNeutralDesc;
+                    if (hCl) { sTxt = dict.statusAvoid; sCls = 'pill-badge badge-avoid'; cCls += ' is-avoid'; dTxt = dict.hourAvoidDesc; }
+                    else if (hHm || hRel.score >= 85) {
+                        sTxt = dict.statusLucky; sCls = 'pill-badge badge-lucky'; cCls += ' is-lucky'; dTxt = dict.hourLuckyDesc;
+                        var wLabel = (lang === 'km' ? b.en + ' / ' + b.km : b.en + ' / ' + b.animal) + ' (' + b.time + ')';
+                        if (!bestWindow) bestWindow = wLabel;
+                        if (luckyWindows.length < 3) luckyWindows.push(wLabel);
+                        if (!workoutBr && h >= 2 && h <= 9) workoutBr = b;
+                        if (h >= 10 || h === 0) recoveryBr = b;
+                    }
+                    var isNow = (h === 0 && (curH >= 23 || curH < 1)) || (h > 0 && curH >= (h * 2 - 1) && curH < (h * 2 + 1));
+                    if (isNow) cCls += ' is-now';
+                    hoursHtml += '<div class="' + cCls + '"><div class="hour-left"><div class="hour-stem-box"><div class="hour-cn">' + st.cn + b.cn + '</div><div class="hour-animal">' + (lang === 'km' ? b.km : b.animal) + '</div></div>'
+                        + '<div><div class="hour-time-row"><span class="hour-time">' + b.time + '</span>' + (isNow ? '<span class="now-tag">' + dict.nowTag + '</span>' : '') + '</div><div class="hour-desc">' + dTxt + '</div></div></div><span class="' + sCls + '">' + sTxt + '</span></div>';
+                }
+                setHtml('ui-hours-list', hoursHtml);
+                setTxt('ui-best-val', bestWindow || (lang === 'km' ? 'Wu / មមី (11:00–12:59)' : 'Wu / Horse (11:00–12:59)'));
+
+                var wBr = workoutBr || BRANCHES[4], rBr = recoveryBr || BRANCHES[11];
+                setTxt('ui-workout-time', wBr.time); setTxt('ui-workout-branch', wBr.cn + ' ' + (lang === 'km' ? wBr.en + ' / ' + wBr.km : wBr.en + ' / ' + wBr.animal)); setTxt('ui-workout-desc', dict.workoutTips[todayDay.stem.el]);
+                setTxt('ui-recovery-time', rBr.time); setTxt('ui-recovery-branch', rBr.cn + ' ' + (lang === 'km' ? rBr.en + ' / ' + rBr.km : rBr.en + ' / ' + rBr.animal)); setTxt('ui-recovery-desc', dict.recoveryTips[todayDay.stem.el]);
+
+                // Build Daily Summary string for 1-Tap Copy
+                latestSummaryText = [
+                    'BaZi Daily Fortune — ' + dateText,
+                    dict.dayPillarLabel + ': ' + todayDay.stem.cn + todayDay.branch.cn + ' (' + dict.elNames[todayDay.stem.el] + ')',
+                    (lang === 'km' ? 'ប្រវត្តិរូប៖ ' : 'Profile: ') + activeLabel,
+                    dict.luckPct.replace('%', '') + ': ' + score + '%',
+                    dict.metaNum + ': ' + EL_NUMS[resEl] + ' | ' + dict.metaColor + ': ' + dict.colors[resEl],
+                    dict.bestLbl + ': ' + (luckyWindows.join(', ') || bestWindow),
+                    dict.healthTitle + ': ' + hTips.summary,
+                    dict.avoidHeading + ': ' + avoids[0]
+                ].join('\n');
+
+                // Pillars
+                var pArr = [
+                    { name: dict.pillarNames[0], data: userChart.hour, isDay: false },
+                    { name: dict.pillarNames[1], data: userChart.day, isDay: true },
+                    { name: dict.pillarNames[2], data: userChart.month, isDay: false },
+                    { name: dict.pillarNames[3], data: userChart.year, isDay: false }
+                ];
+                setHtml('ui-pillars-grid', pArr.map(function (p) {
+                    var s = p.data.stem, br = p.data.branch;
+                    return '<div class="pillar-box' + (p.isDay ? ' is-day' : '') + '"><div class="pillar-label">' + p.name + '</div>'
+                        + '<div><div class="pillar-glyph c-' + s.el + '">' + s.cn + '</div><div class="pillar-meta">' + (lang === 'km' ? s.km : s.en) + ' • ' + dict.elNames[s.el] + '</div></div>'
+                        + '<div class="pillar-divider"><div class="pillar-glyph c-' + br.el + '">' + br.cn + '</div><div class="pillar-meta">' + (lang === 'km' ? br.km : br.animal) + '</div></div></div>';
+                }).join(''));
+
+                var dmProf = dict.dmProfiles[dm.el];
+                setTxt('ui-dm-el-pill', dict.polNames[dm.pol] + ' ' + dict.elNames[dm.el]);
+                setTxt('ui-dm-title', dm.cn + ' ' + (lang === 'km' ? dm.km : dm.en) + ' ' + dict.elNames[dm.el] + ' — ' + dmProf.title);
+                setTxt('ui-dm-desc', dmProf.desc);
+
+                setTxt('ui-el-summary', dict.strong + ': ' + dict.elNames[maxEl] + ' • ' + dict.low + ': ' + dict.elNames[minEl]);
+                setHtml('ui-elements-chart', ELEMENTS.map(function (el) {
+                    var pct = Math.round((counts[el] / 8) * 100);
+                    return '<div class="el-row"><div class="el-label-row"><span class="c-' + el + '" style="font-weight:600;">' + dict.elNames[el] + '</span>'
+                        + '<span style="color:var(--text-secondary);">' + counts[el] + ' (' + pct + '%)</span></div>'
+                        + '<div class="el-track"><div class="el-fill" style="width:' + pct + '%;background:' + EL_HEX[el] + ';"></div></div></div>';
+                }).join(''));
+
+                // 4 Life Insights Cards
+                var outEl = ELEMENTS[mod(ELEMENTS.indexOf(dm.el) + 1, 5)];
+                var authEl = ELEMENTS[mod(ELEMENTS.indexOf(dm.el) + 3, 5)];
+                var dB = userChart.day.branch, hB = userChart.hour.branch, yB = userChart.year.branch, mB = userChart.month.branch;
+                var selfBody = lang === 'km'
+                    ? 'ធាតុស្នូលរបស់អ្នកគឺ ' + dict.polNames[dm.pol] + ' ' + dict.elNames[dm.el] + '។ ' + dmProf.desc
+                    : 'Your core self is ' + dict.polNames[dm.pol] + ' ' + dict.elNames[dm.el] + '. ' + dmProf.desc;
+                var selfTip = lang === 'km'
+                    ? 'សាកថាមពលឡើងវិញដោយបន្ថែមធាតុ' + dict.elNames[resEl] + ' ដើម្បីរក្សាតុល្យភាព។'
+                    : 'Recharge by leaning into ' + dict.elNames[resEl] + ' energy (learning, rest & steady habits).';
+                var famBody = lang === 'km'
+                    ? 'វិមានគូស្នេហ៍របស់អ្នកស្ថិតលើសាខា ' + dB.km + ' (ធាតុ' + dict.elNames[dB.el] + ')។ ' + dict.branchStyles[dB.el]
+                    : 'Your Spouse Palace sits on ' + dB.en + ' / ' + dB.animal + ' (' + dict.elNames[dB.el] + '). ' + dict.branchStyles[dB.el];
+                var childBody = lang === 'km'
+                    ? 'សសរម៉ោង ' + hB.km + ' (ធាតុ' + dict.elNames[hB.el] + ') រួមជាមួយធាតុបញ្ចេញ' + dict.elNames[outEl] + ' បង្ហាញពីការចិញ្ចឹមបីបាច់ និងអនាគត។'
+                    : 'Your Hour Pillar is ' + hB.en + ' (' + dict.elNames[hB.el] + ') with Output element ' + dict.elNames[outEl] + ', shaping parenting and legacy.';
+                var workBody = lang === 'km'
+                    ? 'សសរឆ្នាំ ' + yB.km + ' និងខែ ' + mB.km + ' បង្ហាញពីបរិយាកាសការងារ។ ធាតុ' + dict.elNames[authEl] + ' តំណាងឱ្យចៅហ្វាយនាយ និងធាតុ' + dict.elNames[dm.el] + ' តំណាងឱ្យមិត្តរួមការងារ។'
+                    : 'Year ' + yB.en + ' & Month ' + mB.en + ' shape your workplace. ' + dict.elNames[authEl] + ' reflects superiors; ' + dict.elNames[dm.el] + ' reflects peers.';
+
+                setHtml('ui-life-insights-list',
+                    '<div class="insight-card is-self"><div class="row-between"><span class="bd-title">' + dict.insightSelfTitle + '</span><span class="pill-badge badge-balanced">' + dm.cn + ' ' + dict.elNames[dm.el] + '</span></div><p class="insight-body">' + selfBody + '</p><div class="insight-tip"><strong>' + dict.insightTipPrefix + '</strong>' + selfTip + '</div></div>'
+                    + '<div class="insight-card is-family"><div class="row-between"><span class="bd-title">' + dict.insightFamilyTitle + '</span><span class="pill-badge badge-avoid" style="color:var(--rose);border-color:rgba(251,113,133,0.35);background:rgba(251,113,133,0.12);">' + dB.cn + ' ' + (lang === 'km' ? dB.km : dB.animal) + '</span></div><p class="insight-body">' + famBody + '</p></div>'
+                    + '<div class="insight-card is-children"><div class="row-between"><span class="bd-title">' + dict.insightChildrenTitle + '</span><span class="pill-badge badge-lucky">' + hB.cn + ' ' + (lang === 'km' ? hB.km : hB.animal) + '</span></div><p class="insight-body">' + childBody + '</p></div>'
+                    + '<div class="insight-card is-work"><div class="row-between"><span class="bd-title">' + dict.insightWorkTitle + '</span><span class="pill-badge badge-neutral" style="color:var(--cyan);border-color:rgba(56,189,248,0.35);background:rgba(56,189,248,0.12);">' + yB.cn + ' • ' + mB.cn + '</span></div><p class="insight-body">' + workBody + '</p></div>'
+                );
+
+                updateChecker();
+                renderMonthlyCalendar();
+            }
+
+            // Touch Swipe Left/Right Navigation
+            var swipeStartX = 0, swipeStartY = 0, swipeIgnored = false;
+            var mainArea = document.getElementById('app-main');
+            mainArea.addEventListener('touchstart', function (e) {
+                if (!e.touches || e.touches.length !== 1) return;
+                var target = e.target;
+                if (target && target.closest && target.closest('.forecast-strip, input, select, textarea, button, .calendar-grid')) {
+                    swipeIgnored = true;
+                    return;
+                }
+                swipeIgnored = false;
+                swipeStartX = e.touches[0].clientX;
+                swipeStartY = e.touches[0].clientY;
+            }, { passive: true });
+
+            mainArea.addEventListener('touchend', function (e) {
+                if (swipeIgnored || !e.changedTouches || e.changedTouches.length !== 1) return;
+                var dx = e.changedTouches[0].clientX - swipeStartX;
+                var dy = e.changedTouches[0].clientY - swipeStartY;
+                if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                    var idx = TAB_ORDER.indexOf(activeTab);
+                    if (dx < 0 && idx < TAB_ORDER.length - 1) switchTab(TAB_ORDER[idx + 1]);
+                    else if (dx > 0 && idx > 0) switchTab(TAB_ORDER[idx - 1]);
+                }
+            }, { passive: true });
+
+            // Event Listeners
+            function setLanguage(l) {
+                currentLang = l === 'km' ? 'km' : 'en';
+                saveLang(currentLang);
+                if (profile) { profile.lang = currentLang; saveProfile(profile); }
+                syncOverlaysText();
+                if (profile && isUnlocked()) render();
+                showToast(I18N[currentLang].toastLang);
+            }
+
+            document.getElementById('lock-lang-en').addEventListener('click', function () { setLanguage('en'); });
+            document.getElementById('lock-lang-km').addEventListener('click', function () { setLanguage('km'); });
+            document.getElementById('setup-lang-en').addEventListener('click', function () { setLanguage('en'); });
+            document.getElementById('setup-lang-km').addEventListener('click', function () { setLanguage('km'); });
+
+            document.getElementById('btn-unlock').addEventListener('click', function () {
+                var val = (document.getElementById('input-sub-key').value || '').trim().toUpperCase();
+                var errEl = document.getElementById('lock-error');
+                if (VALID_KEYS.indexOf(val) !== -1) {
+                    try { window.localStorage.setItem(AUTH_KEY, val); } catch (e) {}
+                    errEl.textContent = ''; showToast(I18N[currentLang].toastUnlocked); updateGate();
+                } else {
+                    errEl.textContent = I18N[currentLang].lockInvalid;
+                }
+            });
+
+            document.getElementById('btn-setup-save').addEventListener('click', function () {
+                var dob = readDobPairValue('setup-dob', 'setup-dob-text');
+                var hour = parseInt(document.getElementById('setup-hour').value, 10);
+                var gender = document.getElementById('setup-gender').value === 'female' ? 'female' : 'male';
+                var errEl = document.getElementById('setup-error');
+                if (!dob) { errEl.textContent = I18N[currentLang].toastInvalid; return; }
+                errEl.textContent = '';
+                profile = {
+                    name: '', dob: dob, hour: isNaN(hour) ? 5 : hour, gender: gender, lang: currentLang,
+                    spouseEnabled: true, spouseName: DEFAULT_SPOUSE.name, spouseDob: DEFAULT_SPOUSE.dob, spouseHour: DEFAULT_SPOUSE.hour, spouseGender: DEFAULT_SPOUSE.gender,
+                    childName: DEFAULT_CHILD.name, childDob: DEFAULT_CHILD.dob, childHour: DEFAULT_CHILD.hour, childGender: DEFAULT_CHILD.gender,
+                    tstEnabled: false, tstCity: 'pp', tstLon: 104.92, tstUtc: 7
+                };
+                activeMode = 'primary';
+                saveProfile(profile); showToast(I18N[currentLang].toastSaved); updateGate();
+            });
+
+            bindDobPair('setup-dob', 'setup-dob-text');
+            bindDobPair('input-dob', 'input-dob-text', function (newDob) {
+                if (!profile) return;
+                profile.dob = newDob; activeMode = 'primary'; saveProfile(profile); render();
+            });
+            bindDobPair('input-spouse-dob', 'input-spouse-dob-text', function (newSpDob) {
+                if (!profile) return;
+                profile.spouseDob = newSpDob; profile.spouseEnabled = true; saveProfile(profile); render();
+            });
+            bindDobPair('input-child-dob', 'input-child-dob-text', function (newChDob) {
+                if (!profile) return;
+                profile.childDob = newChDob; saveProfile(profile); render();
+            });
+
+            var switchPills = document.querySelectorAll('.switch-pill');
+            for (var sp = 0; sp < switchPills.length; sp++) {
+                switchPills[sp].addEventListener('click', function () {
+                    var targetMode = this.getAttribute('data-profile');
+                    if (targetMode === activeMode) return;
+                    activeMode = targetMode;
+                    render();
+                    showToast(I18N[currentLang].toastSwitched(getProfileDisplayName(activeMode, I18N[currentLang])));
+                });
+            }
+
+            var navBtns = document.querySelectorAll('.nav-btn');
+            for (var i = 0; i < navBtns.length; i++) {
+                navBtns[i].addEventListener('click', function () { switchTab(this.getAttribute('data-tab')); });
+            }
+            document.getElementById('btn-dm-chip').addEventListener('click', function () { switchTab('settings'); });
+            document.getElementById('btn-lang-en').addEventListener('click', function () { setLanguage('en'); });
+            document.getElementById('btn-lang-km').addEventListener('click', function () { setLanguage('km'); });
+
+            document.getElementById('btn-copy-summary').addEventListener('click', function () {
+                if (latestSummaryText) {
+                    copyTextToClipboard(latestSummaryText);
+                    showToast(I18N[currentLang].toastCopied);
+                }
+            });
+
+            // True Solar Time Controls
+            document.getElementById('input-tst-enabled').addEventListener('change', function () {
+                if (!profile) return;
+                profile.tstEnabled = this.checked; saveProfile(profile); render();
+            });
+            document.getElementById('input-tst-city').addEventListener('change', function () {
+                if (!profile) return;
+                profile.tstCity = this.value === 'custom' ? 'custom' : 'pp';
+                if (profile.tstCity === 'pp') { profile.tstLon = 104.92; profile.tstUtc = 7; }
+                saveProfile(profile); render();
+            });
+            document.getElementById('input-tst-lon').addEventListener('change', function () {
+                if (!profile) return;
+                var v = parseFloat(this.value);
+                if (!isNaN(v)) { profile.tstLon = v; saveProfile(profile); render(); }
+            });
+            document.getElementById('input-tst-utc').addEventListener('change', function () {
+                if (!profile) return;
+                var v = parseFloat(this.value);
+                if (!isNaN(v)) { profile.tstUtc = v; saveProfile(profile); render(); }
+            });
+
+            // Save Primary / Spouse / Child
+            document.getElementById('btn-save').addEventListener('click', function () {
+                var dob = readDobPairValue('input-dob', 'input-dob-text');
+                var hour = parseInt(document.getElementById('input-hour').value, 10);
+                var gender = document.getElementById('input-gender').value === 'female' ? 'female' : 'male';
+                var dict = I18N[currentLang];
+                if (!dob) { showToast(dict.toastInvalid); return; }
+                profile.name = (document.getElementById('input-name').value || '').trim();
+                profile.dob = dob; profile.hour = isNaN(hour) ? 5 : hour; profile.gender = gender; profile.lang = currentLang;
+                activeMode = 'primary';
+                saveProfile(profile); render(); showToast(dict.toastSaved);
+                setTimeout(function () { switchTab('today'); }, 280);
+            });
+
+            document.getElementById('btn-save-spouse').addEventListener('click', function () {
+                var spDob = readDobPairValue('input-spouse-dob', 'input-spouse-dob-text');
+                var spHour = parseInt(document.getElementById('input-spouse-hour').value, 10);
+                var spGender = document.getElementById('input-spouse-gender').value === 'male' ? 'male' : 'female';
+                var dict = I18N[currentLang];
+                if (!spDob) { showToast(dict.toastInvalid); return; }
+                profile.spouseName = (document.getElementById('input-spouse-name').value || '').trim();
+                profile.spouseDob = spDob; profile.spouseHour = isNaN(spHour) ? DEFAULT_SPOUSE.hour : spHour;
+                profile.spouseGender = spGender; profile.spouseEnabled = true;
+                saveProfile(profile); render(); showToast(dict.toastSpouseSaved);
+            });
+
+            document.getElementById('btn-save-child').addEventListener('click', function () {
+                var chDob = readDobPairValue('input-child-dob', 'input-child-dob-text');
+                var chHour = parseInt(document.getElementById('input-child-hour').value, 10);
+                var chGender = document.getElementById('input-child-gender').value === 'male' ? 'male' : 'female';
+                var dict = I18N[currentLang];
+                if (!chDob) { showToast(dict.toastInvalid); return; }
+                profile.childName = (document.getElementById('input-child-name').value || '').trim();
+                profile.childDob = chDob; profile.childHour = isNaN(chHour) ? DEFAULT_CHILD.hour : chHour;
+                profile.childGender = chGender;
+                saveProfile(profile); render(); showToast(dict.toastChildSaved);
+            });
+
+            document.getElementById('input-spouse-enabled').addEventListener('change', function () {
+                if (!profile) return;
+                profile.spouseEnabled = this.checked; saveProfile(profile); render();
+            });
+
+            document.getElementById('btn-reset').addEventListener('click', function () {
+                try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+                profile = null; activeMode = 'primary'; showToast(I18N[currentLang].toastReset); updateGate();
+            });
+
+            document.getElementById('btn-lock-app').addEventListener('click', function () {
+                try { window.localStorage.removeItem(AUTH_KEY); } catch (e) {}
+                showToast(I18N[currentLang].toastLocked); updateGate();
+            });
+
+            // Alignment Checker & Monthly Calendar Controls
+            document.getElementById('btn-check-alignment').addEventListener('click', updateChecker);
+            document.getElementById('checker-purpose').addEventListener('change', updateChecker);
+            document.getElementById('checker-date').addEventListener('change', updateChecker);
+            document.getElementById('checker-hour').addEventListener('change', updateChecker);
+
+            document.getElementById('btn-cal-prev').addEventListener('click', function () {
+                calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; }
+                calSelectedDay = 1; renderMonthlyCalendar();
+            });
+            document.getElementById('btn-cal-next').addEventListener('click', function () {
+                calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; }
+                calSelectedDay = 1; renderMonthlyCalendar();
+            });
+            var calGoals = document.querySelectorAll('.cal-goal-pill');
+            for (var cg = 0; cg < calGoals.length; cg++) {
+                calGoals[cg].addEventListener('click', function () {
+                    calGoal = this.getAttribute('data-goal');
+                    renderMonthlyCalendar();
+                });
+            }
+
+            updateGate();
+        });
+    </script>
+</body>
+</html>
